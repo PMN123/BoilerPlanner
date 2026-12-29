@@ -29,6 +29,7 @@ interface State {
   constraints: Constraints;
   semesters: Semester[];
   audit: Audit | null;
+  auditFailed: boolean;
   targetStatus: { term: string; last_term: string; on_track: boolean } | null;
   busy: boolean;
   hoverUid: string | null;
@@ -106,16 +107,20 @@ export function termCap(term: string, max: number): number {
 // either case, discard the previously requested automatic rearrangement.
 async function arrangeWhenReady(get: () => State, codes: string[]) {
   const { activePlanId, semesters } = get();
+  let updated = false;
   if (codes.length) {
-    try { await api.ensureBatch(codes); } catch { /* the cached catalog still works */ }
+    try { updated = (await api.ensureBatch(codes)).added.length > 0; } catch { /* the cached catalog still works */ }
   }
   const state = get();
   if (state.step === "board" && state.activePlanId === activePlanId && state.semesters === semesters) {
     await state.autoFix();
+  } else if (updated && state.step === "board") {
+    state.runAudit();
   }
 }
 
 let auditTimer: number | undefined;
+let auditVersion = 0;
 
 export const useStore = create<State>((set, get) => ({
   ready: false,
@@ -133,6 +138,7 @@ export const useStore = create<State>((set, get) => ({
   constraints: { start_term: "Fall 2026", target_term: "", max_credits: 16, use_summers: false },
   semesters: [],
   audit: null,
+  auditFailed: false,
   targetStatus: null,
   busy: false,
   hoverUid: null,
@@ -269,12 +275,18 @@ export const useStore = create<State>((set, get) => ({
 
   runAudit: () => {
     window.clearTimeout(auditTimer);
+    const version = ++auditVersion;
+    set({ auditFailed: false });
     auditTimer = window.setTimeout(async () => {
       const { majors, minors, completed, semesters } = get();
+      const current = () => version === auditVersion && get().step === "board" &&
+        get().semesters === semesters && get().completed === completed;
       try {
         const audit = await api.audit([...majors, ...minors], completed, semesters);
-        if (get().semesters === semesters && get().completed === completed) set({ audit });
-      } catch { /* ignore */ }
+        if (current()) set({ audit });
+      } catch {
+        if (current()) set({ audit: null, auditFailed: true });
+      }
     }, 180);
   },
 
@@ -489,7 +501,7 @@ export const useStore = create<State>((set, get) => ({
   },
 
   // Manually drop a course into a term after the plan exists. It is audited like any other
-  // card, so a missing prerequisite shows the same ⚠ flag + Fix button (feedback request).
+  // card, so a missing prerequisite also shows up in the term comparison.
   addCourseToTerm: (term, c) => {
     const semesters = get().semesters.map((s) =>
       s.term === term ? { ...s, courses: [...s.courses, { ...c, uid: uid() }] } : s
@@ -505,6 +517,7 @@ export const useStore = create<State>((set, get) => ({
     const last = semesters[semesters.length - 1]?.term || constraints.start_term;
     set({ semesters: [...semesters, { term: nextTermAfter(last, constraints.use_summers), courses: [] }] });
     persist(get());
+    get().runAudit();
   },
   removeSemester: (term) => {
     set({ semesters: get().semesters.filter((s) => s.term !== term || s.courses.length) });

@@ -5,7 +5,18 @@ const RING = 2 * Math.PI * 52;
 
 export function SummaryRail() {
   const audit = useStore((s) => s.audit);
-  if (!audit) return <aside className="rail"><div className="card"><p className="hint">Auditing…</p></div></aside>;
+  const failedRequest = useStore((s) => s.auditFailed);
+  const retry = useStore((s) => s.runAudit);
+  if (!audit) return (
+    <aside className="rail">
+      <div className="card" role="status">
+        {failedRequest ? <>
+          <p className="hint">The updated audit is unavailable.</p>
+          <button className="ghost-btn" onClick={retry}>Retry audit</button>
+        </> : <p className="hint">Auditing…</p>}
+      </div>
+    </aside>
+  );
 
   const c = audit.credits;
   const pct = Math.min(c.total / (c.degree_target || 120), 1);
