@@ -1,3 +1,4 @@
+import { timingIssue } from "../moveRules";
 import { useStore } from "../store";
 
 const RING = 2 * Math.PI * 52;
@@ -55,11 +56,7 @@ export function SummaryRail() {
             <span className="i-dot">!</span>
             <div className="i-body">
               <div className="i-code">{f.code} · {f.term}</div>
-              <div className="i-msg">
-                {f.missing_best_alternative?.length ? `Needs ${f.missing_best_alternative.join(", ")} first` :
-                  f.status === "missing_catalog" ? "Not in catalog — search to fetch prereqs" :
-                  (f.warnings || []).join("; ") || "Prerequisite not satisfied in an earlier term."}
-              </div>
+              <div className="i-msg">{timingIssue(f)}</div>
             </div>
           </div>
         ))}
