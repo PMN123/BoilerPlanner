@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { api } from "./api";
+import { isMoveDemo, samplePlan } from "./moveDemo";
 import type { Audit, Constraints, Course, Semester } from "./types";
 
 let _uid = 0;
@@ -37,7 +38,6 @@ interface State {
   fillSlot: (uid: string, code: string, title: string, credits: number) => void;
   pickAlternative: (uid: string, code: string) => void;
   pickTrack: (uid: string, trackId: string) => void;
-  fixCourse: (uid: string) => void;
   autoFix: () => Promise<void>;
   addCourseToTerm: (term: string, c: Omit<Course, "uid">) => void;
   addSemester: () => void;
@@ -49,6 +49,7 @@ interface State {
 }
 
 function persist(s: State) {
+  if (isMoveDemo) return;
   const { majors, minors, completed, constraints, semesters, step, theme, strict } = s;
   localStorage.setItem(STORAGE_KEY, JSON.stringify({ majors, minors, completed, constraints, semesters, step, theme, strict }));
 }
@@ -64,8 +65,20 @@ function nextTermAfter(term: string, useSummers: boolean): string {
 
 const SUMMER_MAX_CREDITS = 9;
 // Per-term credit ceiling — summer is short, so cap it lower than the user's normal max.
-function termCap(term: string, max: number): number {
+export function termCap(term: string, max: number): number {
   return /summer/i.test(term) ? Math.min(max, SUMMER_MAX_CREDITS) : max;
+}
+
+// A catalog fetch can finish after an edit. Keep the new board in place.
+async function arrangeWhenReady(get: () => State, codes: string[]) {
+  const { semesters } = get();
+  if (codes.length) {
+    try { await api.ensureBatch(codes); } catch { /* the cached catalog still works */ }
+  }
+  const state = get();
+  if (state.step === "board" && state.semesters === semesters) {
+    await state.autoFix();
+  }
 }
 
 let auditTimer: number | undefined;
@@ -86,6 +99,11 @@ export const useStore = create<State>((set, get) => ({
   toast: null,
 
   init: async () => {
+    if (isMoveDemo) {
+      set({ ...samplePlan, step: "board", ready: true, strict: true });
+      get().runAudit();
+      return;
+    }
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
@@ -123,14 +141,18 @@ export const useStore = create<State>((set, get) => ({
     set({ busy: true });
     try {
       const res = await api.scaffold([...majors, ...minors], completed, constraints);
+      const state = get();
+      if (state.majors !== majors || state.minors !== minors || state.completed !== completed || state.constraints !== constraints) {
+        set({ busy: false, toast: "Your selections changed. Generate again to use the new settings." });
+        return;
+      }
       set({ semesters: withUids(res.semesters), step: "board", busy: false, toast: res.notes?.[0] || "Plan generated" });
       persist(get());
       get().runAudit();
       // Warm the catalog so prereq/coreq data exists, then auto-arrange anything the
-      // scaffolder placed out of prerequisite order (so the user doesn't have to click "Fix").
+      // scaffolder placed out of prerequisite order.
       const codes = res.semesters.flatMap((s) => s.courses.map((c) => c.code).filter(Boolean) as string[]);
-      try { await api.ensureBatch(codes); } catch { /* offline catalog is fine */ }
-      await get().autoFix();
+      await arrangeWhenReady(get, codes);
     } catch (e) {
       set({ busy: false, toast: "Could not generate a plan." });
     }
@@ -144,7 +166,7 @@ export const useStore = create<State>((set, get) => ({
       const { majors, minors, completed, semesters } = get();
       try {
         const audit = await api.audit([...majors, ...minors], completed, semesters);
-        set({ audit });
+        if (get().semesters === semesters && get().completed === completed) set({ audit });
       } catch { /* ignore */ }
     }, 180);
   },
@@ -160,7 +182,7 @@ export const useStore = create<State>((set, get) => ({
     const target = semesters.find((s) => s.term === toTerm);
     if (!target) return;
     target.courses.splice(Math.min(toIndex, target.courses.length), 0, moving);
-    set({ semesters });
+    set({ semesters, hoverUid: null, audit: null });
     persist(get());
     get().runAudit();
   },
@@ -231,33 +253,7 @@ export const useStore = create<State>((set, get) => ({
     persist(get());
     get().runAudit();
     // warm prereq data for the new courses, then tidy prerequisite order automatically
-    (async () => {
-      if (newCodes.length) { try { await api.ensureBatch(newCodes); } catch { /* ok */ } }
-      await get().autoFix();
-    })();
-  },
-
-  fixCourse: (u) => {
-    const { semesters, audit, constraints } = get();
-    const course = semesters.flatMap((s) => s.courses).find((c) => c.uid === u);
-    if (!course?.code || !audit) return;
-    const max = constraints.max_credits || 16;
-    const prereqs = audit.edges.filter((e) => e.to === course.code && e.type === "prereq").map((e) => e.from);
-    let floor = 0;
-    for (const p of prereqs) {
-      const idx = semesters.findIndex((s) => s.courses.some((c) => c.code === p));
-      if (idx >= 0) floor = Math.max(floor, idx + 1);
-    }
-    // earliest term at/after the prereq floor that still has room for this course
-    const load = (s: Semester) => s.courses.reduce((a, c) => a + (c.credits || 0), 0);
-    let targetIdx = -1;
-    for (let i = floor; i < semesters.length; i++) {
-      if (load(semesters[i]) + (course.credits || 0) <= termCap(semesters[i].term, max)) { targetIdx = i; break; }
-    }
-    if (targetIdx < 0) { get().addSemester(); targetIdx = get().semesters.length - 1; }
-    const targetTerm = get().semesters[targetIdx].term;
-    get().moveCourse(u, targetTerm, 99);
-    set({ toast: `Moved ${course.code} to ${targetTerm}` });
+    void arrangeWhenReady(get, newCodes);
   },
 
   // Re-pack the whole plan so it respects BOTH prerequisites and per-term credit caps (16,
@@ -269,8 +265,10 @@ export const useStore = create<State>((set, get) => ({
     const max = constraints.max_credits || 16;
     const useSummers = constraints.use_summers;
     let audit: Audit;
-    try { audit = await api.audit([...majors, ...minors], completed, get().semesters); }
+    const snapshot = get().semesters;
+    try { audit = await api.audit([...majors, ...minors], completed, snapshot); }
     catch { return; }
+    if (get().step !== "board" || get().semesters !== snapshot || get().completed !== completed) return;
     set({ audit });
 
     // If the plan already respects caps and prerequisites, leave it as-is — repacking a clean
@@ -338,7 +336,7 @@ export const useStore = create<State>((set, get) => ({
     }
     while (terms.length > 1 && !terms[terms.length - 1].courses.length) terms.pop();
 
-    set({ semesters: terms, toast: "Auto-arranged to satisfy prerequisites & credit caps" });
+    set({ semesters: terms, toast: "Rearranged courses. Check the updated audit for remaining issues." });
     persist(get());
     get().runAudit();
   },

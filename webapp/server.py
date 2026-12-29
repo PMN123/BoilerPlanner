@@ -15,6 +15,7 @@ GET  /api/courses/search?q=...      search the course catalog
 GET  /api/courses/{code}            one course detail (on-demand scrape fallback)
 POST /api/courses/ensure            {"code": "..."} fetch a course if missing
 POST /api/audit                     audit a posted plan against selected programs
+POST /api/plan/preview-move         compare one course across existing terms
 """
 
 from __future__ import annotations
@@ -28,6 +29,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 import engine
 import scheduler
 from catalog import Catalog, audit_prerequisites
+from move_preview import preview_moves
 from programs_store import ProgramStore
 
 HERE = Path(__file__).resolve().parent
@@ -99,6 +101,26 @@ def semester_loads(plan: dict) -> list[dict]:
     return loads
 
 
+def check_timing(completed: list[dict], semesters: list[dict]) -> dict:
+    """One interpretation of the catalog for both regular audits and trial moves."""
+    checks = audit_prerequisites(CATALOG, completed, semesters)["checks"]
+    for check in checks:
+        # Keep the board's placement assumption explicit. This is not completed credit.
+        missing = check.get("missing_best_alternative") or []
+        if missing and all((engine.code_number(label) or 99999) < 10000 for label in missing):
+            check.update(ok=True, status="placement_assumed")
+        elif check.get("raw_prerequisites_text") and not check.get("expression"):
+            check.update(ok=False, status="unparsed", warnings=["Could not interpret the prerequisite rule."])
+
+    # Build the summary *after* classifying placement and unreadable rules.
+    failed = [c for c in checks if not c["ok"]]
+    warnings = [
+        f"{c['term']}: {c['code']} {c['status']}: {', '.join(c.get('missing_best_alternative') or c['warnings'])}"
+        for c in failed
+    ]
+    return {"ok": not failed, "checks": checks, "warnings": warnings}
+
+
 def run_audit(plan: dict) -> dict:
     available = available_codes(plan)
     credits = build_credit_lookup(plan)
@@ -116,21 +138,7 @@ def run_audit(plan: dict) -> dict:
 
     overlaps = {code: progs for code, progs in used_by.items() if len(progs) > 1}
 
-    prereq = audit_prerequisites(CATALOG, plan.get("completed", []), plan.get("semesters", []))
-    # Developmental / placement "courses" (Purdue numbers < 10000, e.g. MATH 00670, ALEKS)
-    # aren't scheduled — assume the student placed past them rather than flagging Calc I etc.
-    def _placement_only(check: dict) -> bool:
-        miss = check.get("missing_best_alternative") or []
-        if not miss:
-            return False
-        return all((engine.code_number(m) or 99999) < 10000 for m in miss)
-
-    for c in prereq["checks"]:
-        if not c.get("ok") and _placement_only(c):
-            c["ok"] = True
-            c["status"] = "placement_assumed"
-    prereq["ok"] = all(c.get("ok") for c in prereq["checks"])
-
+    prereq = check_timing(plan.get("completed", []), plan.get("semesters", []))
     edges = CATALOG.dependency_edges(plan.get("completed", []), plan.get("semesters", []))
     # Reconcile term-order edges with the concurrency- and AND/OR-aware legacy check:
     # a backward edge is only a real violation if its target actually fails that check
@@ -159,11 +167,7 @@ def run_audit(plan: dict) -> dict:
         "loads": semester_loads(plan),
         "overlaps": overlaps,
         "edges": edges,
-        "prerequisites": {
-            "ok": prereq["ok"],
-            "checks": prereq["checks"],
-            "warnings": prereq["warnings"],
-        },
+        "prerequisites": prereq,
         "feasible": all(p["satisfied"] for p in program_results)
         and prereq["ok"]
         and (completed_credits + planned_credits) >= degree_target,
@@ -279,6 +283,14 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(codes, list):
                 return self._json({"error": "codes must be a list"}, 400)
             return self._json(CATALOG.ensure_many(codes))
+        if path == "/api/plan/preview-move":
+            try:
+                result = preview_moves(self._read_json(), check_timing)
+            except ValueError as exc:
+                return self._json({"error": str(exc)}, 400)
+            record = CATALOG.get(result["code"]) or {}
+            result["catalog_term"] = record.get("term_label") or CATALOG.term
+            return self._json(result)
         if path == "/api/plan/scaffold":
             body = self._read_json()
             try:

@@ -57,8 +57,29 @@ export interface PrereqCheck {
   term: string;
   ok: boolean;
   status?: string;
+  expression?: string;
+  satisfied_by?: string[];
+  raw_prerequisites_text?: string;
   missing_best_alternative?: string[];
   warnings?: string[];
+}
+
+export interface MoveOption {
+  term: string;
+  duplicate: boolean;
+  credits: number;
+  cap: number;
+  check: PrereqCheck;
+  blocked: { uid: string; check: PrereqCheck; already_blocked?: boolean }[];
+  resolved: { uid: string; check: PrereqCheck }[];
+}
+
+export interface MovePreview {
+  uid: string;
+  code: string;
+  from_term: string;
+  catalog_term: string;
+  options: MoveOption[];
 }
 
 export interface ProgramResult {

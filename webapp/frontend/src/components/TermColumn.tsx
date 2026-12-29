@@ -1,18 +1,18 @@
 import { useState } from "react";
 import { useDroppable } from "@dnd-kit/core";
-import { useStore } from "../store";
+import { termCap, useStore } from "../store";
 import type { Semester } from "../types";
 import { CourseCard } from "./CourseCard";
 import { CourseSearch } from "./CourseSearch";
 
-function loadClass(credits: number, isSummer: boolean): string {
-  if (isSummer) return credits > 9 ? "heavy" : "ok"; // summer is short — 9-credit ceiling
-  if (credits > 19) return "heavy";
+function loadClass(credits: number, isSummer: boolean, cap: number): string {
+  if (credits > cap) return "heavy";
+  if (isSummer) return "ok";
   if (credits > 0 && credits < 12) return "light";
   return "ok";
 }
 
-export function TermColumn({ sem }: { sem: Semester }) {
+export function TermColumn({ sem, onPreview }: { sem: Semester; onPreview: (uid: string) => void }) {
   const { setNodeRef, isOver } = useDroppable({ id: sem.term });
   const removeSemester = useStore((s) => s.removeSemester);
   const addCourseToTerm = useStore((s) => s.addCourseToTerm);
@@ -20,14 +20,14 @@ export function TermColumn({ sem }: { sem: Semester }) {
   const [adding, setAdding] = useState(false);
   const isSummer = /summer/i.test(sem.term);
   const credits = sem.courses.reduce((a, c) => a + (Number(c.credits) || 0), 0);
-  const cls = loadClass(credits, isSummer);
-  const cap = isSummer ? Math.min(max, 9) : max;
+  const cap = termCap(sem.term, max);
+  const cls = loadClass(credits, isSummer, cap);
   const pct = Math.min(100, (credits / Math.max(cap + 3, isSummer ? 9 : 18)) * 100);
 
   return (
     <div ref={setNodeRef} className={`term-col${isOver ? " over" : ""}`}>
       <div className="term-head">
-        <span className="term-name">{sem.term}{isSummer && <span className="summer-tag" title="Summer terms cap at ~9 credits"> · ≤9</span>}</span>
+        <span className="term-name">{sem.term}{isSummer && <span className="summer-tag" title="Summer terms cap at ~9 credits"> · ≤{cap}</span>}</span>
         <span className={`term-cr ${cls}`}>{credits} cr</span>
         {!sem.courses.length && (
           <button className="cc-btn x" title="Remove empty term" onClick={() => removeSemester(sem.term)}>✕</button>
@@ -36,7 +36,7 @@ export function TermColumn({ sem }: { sem: Semester }) {
       <div className={`load-meter ${cls}`}><span style={{ width: `${pct}%` }} /></div>
       <div className="term-body">
         {sem.courses.map((c) => (
-          <CourseCard key={c.uid} course={c} term={sem.term} />
+          <CourseCard key={c.uid} course={c} term={sem.term} onPreview={onPreview} />
         ))}
         {!sem.courses.length && <div className="term-empty">drop here</div>}
         {adding ? (

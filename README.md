@@ -1,27 +1,31 @@
 # BoilerPlanner
 
-A **code-backed Purdue graduation planner**. Search **any** Purdue major and
-minor (separately), and the app **auto-builds a recommended 4-year schedule** from
-Purdue's official sample plan — required "core" courses placed for you, selectives
-left as **fillable slots that only accept the courses actually approved for that
-requirement**, and concentrations (like CS's *Algorithmic Foundations*) surfaced as
-a **"pick a track" card** that expands into that track's constrained slots. The plan
-**auto-arranges itself into prerequisite order on generation** — no manual fixing.
-Then **drag courses between terms** and it **screams the instant a move breaks
-something**: dotted lines connect prerequisites and corequisites, a backward edge
-turns red, the course flags its missing prereq, and a one-click **Fix** (or **⚖
-Auto-arrange** for the whole board) moves it to the earliest legal term. Live on the
-side: requirement coverage, term loads, credit totals, and cross-degree overlap.
+BoilerPlanner builds a draft Purdue degree plan from your programs, prior credit
+and term preferences. Fill selective slots, choose a concentration and move
+courses between terms while the board checks progress and prerequisite timing.
+
+## Compare terms before moving a course
+
+Select **Compare terms** on any course card. Pick a term to see its projected
+credit load, the prerequisite expression, which requirements match and what
+would change for other courses. Only **Move to …** changes the board.
+
+![CS 25100 fits in spring, exceeds the summer cap and would block CS 25200 in fall](docs/move-preview.png)
+
+Try the [five-term example](docs/compare-terms.md) after the [local setup](#quick-start-web-app).
+The sample opens separately from saved plans and resets on reload.
+
+**Strict** checks a drop against the same rules as the preview. With Strict off,
+you can still drag to explore a conflict. **Auto-arrange** is a separate
+whole-board heuristic. Check its results in the Issues panel.
+
+## Catalog
 
 Coverage spans the **whole catalog** — a scraped index of **~960 programs** with
 **~445 undergraduate majors/minors** parsed into editable requirement files.
 
-The JSON API runs on the **Python standard library only** (`python webapp/server.py`)
-and serves a prebuilt React bundle, so end users still launch it with one command.
-The richer UI is a **React + TypeScript + Vite** app (`webapp/frontend/`) — rebuild
-it with `npm` only when you change the frontend.
-
-![BoilerPlanner — dark theme](docs/screenshot-dark.png)
+A Python standard-library server hosts the JSON API and built React app.
+A fresh source checkout needs a frontend build before the first launch.
 
 > ⚠️ The bundled requirement data is an encoded **starter**. Always verify against
 > [myPurduePlan](https://www.purdue.edu/registrar/) and your academic advisor
@@ -31,8 +35,6 @@ it with `npm` only when you change the frontend.
 
 ## Why it's different
 
-Most planners are spreadsheets. This one actually *understands* the rules:
-
 - **Any major, any plan.** Each program is a declarative JSON file describing a
   tree of requirements (`all_of`, `one_of`, `choose N`, credit buckets, and
   selectable concentration tracks). Adding a new major is one JSON file — **no
@@ -41,16 +43,16 @@ Most planners are spreadsheets. This one actually *understands* the rules:
   each restricted to the official approved list — you can't accidentally fill a
   concentration spot with an unrelated course. Concentrations are pick-a-track cards
   that expand into the right constrained slots.
-- **Self-arranging plans.** Generated plans run an auto-fix pass that pushes every
-  course behind its prerequisites, so the starting schedule is already legal — no
-  hunting for the courses that "can't actually go there."
+- **Move previews.** Compare existing destinations without changing the
+  schedule. A course can fit its own prerequisites and still block another.
 - **Real prerequisite logic.** Prereqs are parsed from scraped Purdue catalog
   text with full `AND`/`OR`/parentheses, Banner rule blocks, and
   concurrent-enrollment handling — then checked term-by-term against your plan.
-- **On-demand scraping.** Type a course that isn't cached and the app fetches it
-  live from the Purdue Self-Service catalog and remembers it.
-- **Built for sharing.** Deep links (`?demo=1`, `?open=<program>`) and a
-  black-and-gold / Purdue-white theme toggle make it demo-ready.
+- **Catalog coverage.** The server can try fetching an uncached course with
+  optional scraping dependencies. Some older Self-Service links have stopped
+  working. Check uncertain results against current Purdue records.
+- **Synthetic demo.** Open `?demo=moves` to practice a timing repair with
+  sample courses in either theme.
 
 | Light theme | Requirement detail |
 | --- | --- |
@@ -61,19 +63,20 @@ Most planners are spreadsheets. This one actually *understands* the rules:
 ## Quick start (web app)
 
 ```bash
-git clone https://github.com/PMN123/BoilerPlanner.git
-cd BoilerPlanner
-
-# The server needs nothing beyond Python 3.10+ and serves the prebuilt React
-# bundle in webapp/static/dist. (requests + beautifulsoup4 enable scraping.)
-pip install -r requirements.txt        # optional, enables scraping
-python webapp/server.py                # -> http://127.0.0.1:8000
+# From the root of this checkout, with Node 20+ and Python 3.10+
+npm --prefix webapp/frontend ci
+npm --prefix webapp/frontend run build
+python3 webapp/server.py
 ```
 
-Open <http://127.0.0.1:8000>, search a major and a minor, set your start term and
-any completed credit, and hit **Generate my 4-year plan**. Drag cards between terms,
-fill the dashed selective/elective slots, and watch the audit react live. Your plan
-auto-saves to the browser (`localStorage`) — nothing is sent anywhere.
+Open [the sample board](http://127.0.0.1:8000/?demo=moves) or
+[start a plan](http://127.0.0.1:8000/). The server chooses the frontend at
+startup. If you saw the legacy UI, build the bundle and restart the server.
+Scraping uncached courses requires the optional packages in `requirements.txt`.
+
+The browser saves the plan in `localStorage`. Generation, audits and previews
+send plan inputs to the app server for calculation. Run locally to keep those
+calculations on your machine.
 
 ### Deploy it live (one click)
 
@@ -115,7 +118,7 @@ python scrape_programs.py --requirements --types major,minor   # + requirement t
 
 Useful URLs:
 
-- `http://127.0.0.1:8000/?theme=light` — force light mode
+- `http://127.0.0.1:8000/?demo=moves` opens the temporary CS example.
 
 ---
 
@@ -181,10 +184,12 @@ School of Business.
 webapp/
 ├── server.py          stdlib HTTP server — JSON API + static SPA, no dependencies
 ├── engine.py          generic, major-agnostic requirement evaluator
+├── move_preview.py    simulated destinations and per-course changes
 ├── catalog.py         catalog search / credits / prereq audit + on-demand scrape
 ├── programs_store.py  loads programs/*.json and resolves $include fragments
 ├── programs/          one JSON per major/minor  ← add majors here
-└── static/            the single-page UI (index.html · styles.css · app.js)
+├── frontend/          React board, comparison dialog and workspace store
+└── static/            built bundle under dist/ and legacy fallback UI
 
 audit_plan.py          structured prerequisite & restriction parser (reused by the web app)
 scrape_courses.py      cache-aware Purdue Self-Service catalog scraper
@@ -202,6 +207,7 @@ course_catalog.json    seed scraped catalog (grows as you fetch on demand)
 | `GET /api/courses/{code}` | course detail (scrapes if missing) |
 | `POST /api/courses/ensure` | `{"code": "..."}` fetch a course on demand |
 | `POST /api/audit` | audit a posted plan against selected programs |
+| `POST /api/plan/preview-move` | [compare a course across one or all existing terms](docs/compare-terms.md#api) |
 
 ---
 
@@ -236,7 +242,7 @@ auditor; the web app uses the newer generic schema in `webapp/programs/`.
   anything else is pulled on demand the first time you search for it.
 - College-of-Science / university-core categories are modeled as credit
   placeholders until a real degree audit fills them in.
-- Plans live only in your browser. Nothing is uploaded.
+- A timing match does not establish grades, course access, section availability or enrollment eligibility.
 
 ## License
 

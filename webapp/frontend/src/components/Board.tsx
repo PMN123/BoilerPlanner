@@ -1,6 +1,10 @@
 import { DndContext, DragOverlay, PointerSensor, useSensor, useSensors, type DragEndEvent, type DragStartEvent } from "@dnd-kit/core";
 import { useRef, useState } from "react";
-import { useStore } from "../store";
+import { termCap, useStore } from "../store";
+import { api } from "../api";
+import { moveConflict } from "../moveRules";
+import { isMoveDemo } from "../moveDemo";
+import { MoveDialog } from "./MoveDialog";
 import { TermColumn } from "./TermColumn";
 import { DependencyLines } from "./DependencyLines";
 import { SummaryRail } from "./SummaryRail";
@@ -9,7 +13,9 @@ export function Board() {
   const semesters = useStore((s) => s.semesters);
   const moveCourse = useStore((s) => s.moveCourse);
   const addSemester = useStore((s) => s.addSemester);
-  const audit = useStore((s) => s.audit);
+  const [previewUid, setPreviewUid] = useState<string | null>(isMoveDemo ? "CS 25100" : null);
+  const preview = semesters.flatMap((s) => s.courses).find((c) => c.uid === previewUid);
+  const dragVersion = useRef(0);
   const strict = useStore((s) => s.strict);
   const autoFix = useStore((s) => s.autoFix);
   const setToast = useStore((s) => s.setToast);
@@ -20,36 +26,49 @@ export function Board() {
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
 
   const activeCourse = semesters.flatMap((s) => s.courses).find((c) => c.uid === activeId);
-
-  const wouldViolate = (uid: string, targetTerm: string): boolean => {
-    if (!audit) return false;
-    const course = semesters.flatMap((s) => s.courses).find((c) => c.uid === uid);
-    if (!course?.code) return false;
-    const targetIdx = semesters.findIndex((s) => s.term === targetTerm);
-    const prereqs = audit.edges.filter((e) => e.to === course.code && e.type === "prereq").map((e) => e.from);
-    return prereqs.some((p) => {
-      const idx = semesters.findIndex((s) => s.courses.some((c) => c.code === p));
-      return idx >= 0 && idx >= targetIdx;
-    });
+  const onDragStart = (e: DragStartEvent) => {
+    dragVersion.current++;
+    setActiveId(String(e.active.id));
   };
-
-  const onDragStart = (e: DragStartEvent) => setActiveId(String(e.active.id));
-  const onDragEnd = (e: DragEndEvent) => {
+  const onDragEnd = async (e: DragEndEvent) => {
     setActiveId(null);
     const overTerm = e.over?.id ? String(e.over.id) : null;
     const uid = String(e.active.id);
     if (!overTerm) return;
     const from = semesters.find((s) => s.courses.some((c) => c.uid === uid))?.term;
-    if (from === overTerm) return;
-    if (strict && wouldViolate(uid, overTerm)) {
-      setToast("Strict mode: that move puts a course before its prerequisite — snapped back.");
-      return;
+    const target = semesters.find((s) => s.term === overTerm);
+    if (!target || from === overTerm) return;
+    if (strict) {
+      const version = dragVersion.current;
+      const { constraints, completed } = useStore.getState();
+      const max = constraints.max_credits;
+      const moving = semesters.flatMap((s) => s.courses).find((c) => c.uid === uid);
+      if (!moving) return;
+      const stale = () => {
+        const state = useStore.getState();
+        return version !== dragVersion.current || state.semesters !== semesters ||
+          state.completed !== completed || state.constraints !== constraints || state.step !== "board";
+      };
+      if (moving.slot) {
+        const load = target.courses.reduce((sum, c) => sum + c.credits, moving.credits);
+        if (load > termCap(overTerm, max)) return setToast("Strict mode · This slot would exceed the credit limit.");
+      } else {
+        try {
+          const result = await api.previewMove(uid, completed, semesters, max, overTerm);
+          if (stale()) return;
+          const reason = moveConflict(result.options[0]);
+          if (reason) return setToast("Strict mode · " + reason);
+        } catch {
+          if (!stale()) setToast("Could not check this move. The course stayed in place.");
+          return;
+        }
+      }
     }
-    moveCourse(uid, overTerm, 99);
+    moveCourse(uid, overTerm, target.courses.length);
   };
 
   return (
-    <DndContext sensors={sensors} onDragStart={onDragStart} onDragEnd={onDragEnd}>
+    <DndContext sensors={sensors} onDragStart={onDragStart} onDragCancel={() => setActiveId(null)} onDragEnd={onDragEnd}>
       <main className="board-layout">
         <div className="board-main">
           <div className="board-controls">
@@ -61,18 +80,19 @@ export function Board() {
               <span className="lg coreq">— coreq</span>
               <span className="lg violated">— violated</span>
             </div>
-            <button className="ghost-btn" onClick={() => autoFix()} title="Move any course that sits before its prerequisites to the earliest term that works">⚖ Auto-arrange</button>
+            <button className="ghost-btn" onClick={() => autoFix()} title="Repack the full board using the dependency graph and credit limits">⚖ Auto-arrange</button>
             <button className="ghost-btn" onClick={addSemester}>+ Add term</button>
           </div>
           <div className="board" ref={boardRef}>
             <DependencyLines containerRef={boardRef} showAll={showAll} />
             <div className="term-row">
-              {semesters.map((sem) => <TermColumn key={sem.term} sem={sem} />)}
+              {semesters.map((sem) => <TermColumn key={sem.term} sem={sem} onPreview={setPreviewUid} />)}
             </div>
           </div>
         </div>
         <SummaryRail />
       </main>
+      {preview && <MoveDialog key={preview.uid} course={preview} onDismiss={() => setPreviewUid(null)} />}
       <DragOverlay dropAnimation={null}>
         {activeCourse ? (
           <div className="course-card dragging">

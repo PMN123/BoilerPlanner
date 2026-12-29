@@ -3,6 +3,7 @@ import { useStore } from "./store";
 import { Wizard } from "./components/Wizard";
 import { Board } from "./components/Board";
 import { Toast } from "./components/Toast";
+import { isMoveDemo } from "./moveDemo";
 
 export function App() {
   const ready = useStore((s) => s.ready);
@@ -25,6 +26,9 @@ export function App() {
           </div>
         </div>
         <div className="topbar-actions">
+          {isMoveDemo && (
+            <div className="sample-label"><strong>Sample plan</strong> Changes are temporary <a href="./">Exit demo</a></div>
+          )}
           {step === "board" && <BoardActions />}
           <button className="icon-btn" onClick={toggleTheme} aria-label="Toggle theme">{theme === "dark" ? "◑" : "◐"}</button>
         </div>
@@ -41,11 +45,11 @@ function BoardActions() {
   const toggleStrict = useStore((s) => s.toggleStrict);
   return (
     <>
-      <button className="icon-btn back-btn" onClick={editPlan} aria-label="Back to degree editing" title="Back to degree editing">←</button>
-      <label className="strict-toggle" title="Snap illegal drops back instead of just flagging them">
+      {!isMoveDemo && <button className="icon-btn back-btn" onClick={editPlan} aria-label="Back to degree editing" title="Back to degree editing">←</button>}
+      <label className="strict-toggle" title="Check course timing, downstream conflicts and credit limits before moving">
         <input type="checkbox" checked={strict} onChange={toggleStrict} /> Strict
       </label>
-      <button className="ghost-btn" onClick={editPlan}>Edit degrees</button>
+      {!isMoveDemo && <button className="ghost-btn" onClick={editPlan}>Edit degrees</button>}
     </>
   );
 }

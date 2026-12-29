@@ -3,6 +3,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { useMemo, useState } from "react";
 import { useStore } from "../store";
 import type { Course } from "../types";
+import { timingIssue } from "../moveRules";
 import { SlotChooser } from "./SlotChooser";
 
 const PALETTE = ["a", "b", "c", "d", "e"];
@@ -12,10 +13,9 @@ function colorFor(satisfies: string[] | undefined, programOrder: string[]) {
   return PALETTE[(idx < 0 ? 0 : idx) % PALETTE.length];
 }
 
-export function CourseCard({ course, term }: { course: Course; term: string }) {
+export function CourseCard({ course, term, onPreview }: { course: Course; term: string; onPreview: (uid: string) => void }) {
   const audit = useStore((s) => s.audit);
   const remove = useStore((s) => s.removeCourse);
-  const fix = useStore((s) => s.fixCourse);
   const pickAlt = useStore((s) => s.pickAlternative);
   const pickTrack = useStore((s) => s.pickTrack);
   const setHover = useStore((s) => s.setHover);
@@ -27,8 +27,7 @@ export function CourseCard({ course, term }: { course: Course; term: string }) {
   const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({ id: course.uid });
 
   const badCheck = audit?.prerequisites.checks.find((c) => c.code === course.code && c.term === term && !c.ok);
-  const violatedEdge = audit?.edges.some((e) => e.to === course.code && !e.satisfied);
-  const bad = Boolean(badCheck || violatedEdge);
+  const bad = Boolean(badCheck);
 
   const style: React.CSSProperties = {
     transform: CSS.Translate.toString(transform),
@@ -105,12 +104,11 @@ export function CourseCard({ course, term }: { course: Course; term: string }) {
           ))}
         </div>
       ) : null}
-      {bad && (
-        <div className="cc-flag" onPointerDown={(e) => e.stopPropagation()}>
-          <span className="flag-msg">⚠ {badCheck?.missing_best_alternative?.length ? `needs ${badCheck.missing_best_alternative.join(", ")}` : "prereq not met before this term"}</span>
-          <button className="cc-btn fix" onClick={() => fix(course.uid)}>Fix ▸</button>
-        </div>
-      )}
+      {badCheck && <div className="cc-flag"><span className="flag-msg">{timingIssue(badCheck)}</span></div>}
+      <button className="compare-btn" onPointerDown={(e) => e.stopPropagation()}
+        aria-label={`Compare terms for ${course.code}, ${term}`} onClick={() => onPreview(course.uid)}>
+        Compare terms <span aria-hidden="true">→</span>
+      </button>
       <button className="cc-btn x corner" onPointerDown={(e) => e.stopPropagation()} onClick={() => remove(course.uid)}
         disabled={course.locked} title={course.locked ? "Required — can't remove (drag to move)" : "Remove"}>✕</button>
     </div>
