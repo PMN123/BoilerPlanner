@@ -1,4 +1,4 @@
-"""Fall 2026 standard CS paths and alternatives, from the published Banner snapshot.
+"""CS paths from the Spring 2027 Banner catalog, with a Fall 2026 archive cross-check.
 
 See docs/compare-terms.md for Purdue sources and the scope of these examples.
 Expected outcomes are independent of the planner's parser and dependency graph.
@@ -14,6 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "webapp"))
 from move_preview import preview_moves
 from server import CATALOG, check_timing, run_audit
+from catalog_data import ARCHIVE, load_catalog, read_catalog
 
 
 def rows(codes):
@@ -23,9 +24,17 @@ def rows(codes):
 
 class CatalogTests(unittest.TestCase):
     def test_record_provenance(self):
+        archive = read_catalog(ARCHIVE)["courses"]
+        snapshot = load_catalog(cache=None)["courses"]
         for code in ("CS 18000", "CS 18200", "CS 24000", "CS 25000", "CS 25100", "CS 25200"):
             with self.subTest(code=code):
-                record = CATALOG.get(code)
+                latest = snapshot[code]
+                self.assertEqual(latest["queried_term"], "202720")
+                self.assertEqual(latest["term_label"], "Spring 2027")
+                self.assertEqual(latest["source_kind"], "banner")
+                self.assertIn("getPrerequisites?term=202720&subjectCode=CS&courseNumber=" + code[3:], latest["url"])
+                self.assertEqual(set(re.findall(r"Minimum Grade of (\S+)", latest["prerequisites_text"].replace(")", " "))), {"C"})
+                record = archive[code]
                 self.assertEqual(str(record["queried_term"]), "202710")
                 self.assertEqual(record["term_label"], "Fall 2026")
                 self.assertEqual(record["status"], "ok")

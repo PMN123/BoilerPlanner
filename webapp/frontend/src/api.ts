@@ -1,8 +1,14 @@
 import type { Audit, Course, MovePreview, ProgramMeta, Semester } from "./types";
 
-async function jget<T>(url: string): Promise<T> {
-  const r = await fetch(url);
-  if (!r.ok) throw new Error(`${url} -> ${r.status}`);
+export class ApiError extends Error {
+  constructor(url: string, readonly status: number) {
+    super(`${url} -> ${status}`);
+  }
+}
+
+async function jget<T>(url: string, signal?: AbortSignal): Promise<T> {
+  const r = await fetch(url, { signal });
+  if (!r.ok) throw new ApiError(url, r.status);
   return r.json();
 }
 async function jpost<T>(url: string, body: unknown, signal?: AbortSignal): Promise<T> {
@@ -11,7 +17,7 @@ async function jpost<T>(url: string, body: unknown, signal?: AbortSignal): Promi
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
-  if (!r.ok) throw new Error(`${url} -> ${r.status}`);
+  if (!r.ok) throw new ApiError(url, r.status);
   return r.json();
 }
 
@@ -28,9 +34,9 @@ export const api = {
 
   program: (id: string) => jget<any>(`/api/programs/${encodeURIComponent(id)}`),
 
-  courseSearch: (q: string) =>
+  courseSearch: (q: string, signal?: AbortSignal) =>
     jget<{ results: { code: string; title?: string; credits?: number }[] }>(
-      `/api/courses/search?q=${encodeURIComponent(q)}`
+      `/api/courses/search?q=${encodeURIComponent(q)}`, signal
     ).then((r) => r.results),
 
   scaffold: (programs: string[], completed: Course[], constraints: unknown) =>
@@ -52,6 +58,16 @@ export const api = {
         term, courses: courses.map(({ uid, code, credits, slot }) => ({ uid, code, credits, slot })),
       })),
     }, signal),
+
+  lookupCourse: (code: string, signal: AbortSignal) =>
+    jpost<{ ok: boolean; course?: { code: string; title: string; credits: number } }>(
+      "/api/courses/ensure", { code }, signal
+    ),
+
+  refreshCourse: (code: string, signal: AbortSignal) =>
+    jpost<{ ok: boolean; code?: string; course?: { code: string } }>(
+      "/api/courses/ensure", { code, refresh: true, term: "latest" }, signal
+    ),
 
   ensureBatch: (codes: string[]) =>
     jpost<{ added: string[]; failed: string[]; already_cached: number }>("/api/courses/ensure-batch", { codes }),

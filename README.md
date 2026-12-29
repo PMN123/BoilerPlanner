@@ -21,8 +21,16 @@ whole-board heuristic. Check its results in the Issues panel.
 
 ## Catalog
 
-Coverage spans the **whole catalog** — a scraped index of **~960 programs** with
-**~445 undergraduate majors/minors** parsed into editable requirement files.
+The program index contains 963 entries, including 438 with requirement trees.
+Course prerequisites come separately from Purdue's public
+[Banner Course Search](https://apps.mypurdue.purdue.edu/StudentRegistrationSsb/ssb/term/termSelection?mode=courseSearch).
+The [Spring 2027 snapshot](banner_rules.json) covers 143 courses. See the
+[verification notes](docs/catalog.md) for the checked codes, changes and limits.
+
+In **Compare terms**, **View prerequisites** opens Purdue's record.
+**Refresh from Purdue** checks the latest course catalog, then reruns the board
+audit and the term comparison. To add an uncached course, enter its code and
+choose **Look up at Purdue**. Check the title and credits before selecting it.
 
 A Python standard-library server hosts the JSON API and built React app.
 A fresh source checkout needs a frontend build before the first launch.
@@ -45,12 +53,11 @@ A fresh source checkout needs a frontend build before the first launch.
   that expand into the right constrained slots.
 - **Move previews.** Compare existing destinations without changing the
   schedule. A course can fit its own prerequisites and still block another.
-- **Real prerequisite logic.** Prereqs are parsed from scraped Purdue catalog
-  text with full `AND`/`OR`/parentheses, Banner rule blocks, and
-  concurrent-enrollment handling — then checked term-by-term against your plan.
-- **Catalog coverage.** The server can try fetching an uncached course with
-  optional scraping dependencies. Some older Self-Service links have stopped
-  working. Check uncertain results against current Purdue records.
+- **Prerequisite timing.** The board checks grouped course alternatives, explicit
+  same-term permissions and placement tests. It flags cases where the grouping
+  changes the result. Minimum grades appear in the expandable catalog rule.
+- **Offline use.** A failed lookup leaves the previous verified rule intact.
+  The comparison shows its term, check date and any timing assumptions.
 - **Synthetic demo.** Open `?demo=moves` to practice a timing repair with
   sample courses in either theme.
 
@@ -64,6 +71,9 @@ A fresh source checkout needs a frontend build before the first launch.
 
 ```bash
 # From the root of this checkout, with Node 20+ and Python 3.10+
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
 npm --prefix webapp/frontend ci
 npm --prefix webapp/frontend run build
 python3 webapp/server.py
@@ -72,11 +82,13 @@ python3 webapp/server.py
 Open [the sample board](http://127.0.0.1:8000/?demo=moves) or
 [start a plan](http://127.0.0.1:8000/). The server chooses the frontend at
 startup. If you saw the legacy UI, build the bundle and restart the server.
-Scraping uncached courses requires the optional packages in `requirements.txt`.
+For an offline board, the Python standard library is enough. Live lookups use
+`requests` and `beautifulsoup4` from `requirements.txt`.
 
 The browser saves the plan in `localStorage`. Generation, audits and previews
 send plan inputs to the app server for calculation. Run locally to keep those
-calculations on your machine.
+calculations on your machine. Catalog requests send the term and public course
+identifiers to Purdue. The planner never sends grades or a plan to Course Search.
 
 ### Deploy it live (one click)
 
@@ -192,8 +204,12 @@ webapp/
 └── static/            built bundle under dist/ and legacy fallback UI
 
 audit_plan.py          structured prerequisite & restriction parser (reused by the web app)
-scrape_courses.py      cache-aware Purdue Self-Service catalog scraper
-course_catalog.json    seed scraped catalog (grows as you fetch on demand)
+scrape_courses.py      live lookup and comparison CLI
+purdue_banner.py       public Course Search client and response parser
+catalog_data.py        shared offline loading and atomic cache writes
+course_catalog.json    original Fall 2026 archive
+banner_rules.json      Spring 2027 prerequisite facts
+cache/banner.json      local lookup results, ignored by Git
 ```
 
 ### JSON API
@@ -205,7 +221,8 @@ course_catalog.json    seed scraped catalog (grows as you fetch on demand)
 | `GET /api/programs/{id}` | full requirement tree |
 | `GET /api/courses/search?q=` | search the catalog |
 | `GET /api/courses/{code}` | course detail (scrapes if missing) |
-| `POST /api/courses/ensure` | `{"code": "..."}` fetch a course on demand |
+| `POST /api/courses/ensure` | `{"code":"CS 25100","refresh":true,"term":"latest"}` refreshes one course |
+| `POST /api/courses/ensure-batch` | Fetch missing course codes while preserving cached entries |
 | `POST /api/audit` | audit a posted plan against selected programs |
 | `POST /api/plan/preview-move` | [compare a course across one or all existing terms](docs/compare-terms.md#api) |
 
@@ -218,8 +235,8 @@ The original scripts still work for a file-based workflow:
 ```bash
 pip install -r requirements.txt
 
-# 1. scrape the catalog (cache-aware; cheap to re-run)
-python scrape_courses.py
+# 1. verify a live rule against the bundled facts without writing any files
+python scrape_courses.py --check --course "CS 25100"
 
 # 2. audit an example plan (ships with no personal data)
 python audit_plan.py --plan examples/plan.example.yaml \
@@ -238,8 +255,8 @@ auditor; the web app uses the newer generic schema in `webapp/programs/`.
 ## Notes & limits
 
 - Requirement data is hand-encoded and may lag the live catalog — **verify with advising**.
-- The seed catalog covers ~100 common CS/Math/Stat/Finance/Engineering courses;
-  anything else is pulled on demand the first time you search for it.
+- Some Banner tables omit concurrent timing. Review the source notes and
+  confirm any same-term plan with Purdue.
 - College-of-Science / university-core categories are modeled as credit
   placeholders until a real degree audit fills them in.
 - A timing match does not establish grades, course access, section availability or enrollment eligibility.

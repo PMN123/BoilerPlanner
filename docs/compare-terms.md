@@ -12,7 +12,7 @@ Follow the [build instructions](../README.md#quick-start-web-app) and open
 course history, skips saved plan storage and resets on reload. It contains
 only part of a degree.
 
-CS 25100 starts alongside CS 18200 and CS 24000. Open **Catalog snapshot**
+CS 25100 starts alongside CS 18200 and CS 24000. Open **Catalog rule**
 to inspect the prerequisite wording. Select each destination to see the tradeoff.
 
 | Destination | Projected credits | What happens |
@@ -33,23 +33,21 @@ scroll the term choices sideways.
 
 ## Evidence and limits
 
-The [bundled catalog](../course_catalog.json) preserves Purdue Self-Service
-course detail HTML for Fall 2026, term `202710`. The snapshot was generated
-June 23, 2026 UTC. [Catalog tests](../tests/test_cs_catalog.py) compare the
-extracted text with that HTML and exercise the timing rules independently.
-The preview reads the local snapshot and does not scrape pages.
+The comparison uses the [verified Spring 2027 snapshot](../banner_rules.json)
+and any newer local lookups. Open **View prerequisites** for the course-level
+table. **Refresh from Purdue** checks the latest available Course Search term
+and rechecks both the board and the dialog. The selected destination stays in
+place. If Purdue cannot be reached, the previous comparison remains visible.
+See [catalog verification](catalog.md) for scope and timing caveats.
 
-- Purdue's [Fall 2026 CS list](https://www.cs.purdue.edu/academic-programs/courses/2026_fall_courses.html)
-  links the core course entries. The [department flowchart, page 2](https://www.cs.purdue.edu/undergraduate/docs/cs-prereq-flowchart-2024.pdf#page=2)
-  documents the standard sequence and the minimum C requirement.
-- For [CS 25100](https://catalog.purdue.edu/preview_course_nopop.php?catoid=19&coid=226823),
-  the archived registration rule requires CS 18200 plus one of CS 24000,
-  CS 24200 or STAT 24200. The full alternative list comes from the archived
-  record. Live Self-Service detail links returned a missing page during
-  verification. A prerequisite alternative does not replace the separate
+- Purdue's [CS 25100 prerequisite table](https://apps.mypurdue.purdue.edu/StudentRegistrationSsb/ssb/courseSearchResults/getPrerequisites?term=202720&subjectCode=CS&courseNumber=25100)
+  requires CS 18200 plus one of CS 24000, CS 24200 or STAT 24200.
+  [CS 25200](https://apps.mypurdue.purdue.edu/StudentRegistrationSsb/ssb/courseSearchResults/getPrerequisites?term=202720&subjectCode=CS&courseNumber=25200)
+  lists CS 25000 and CS 25100. The minimum is C in each listed course.
+  A prerequisite alternative does not replace the separate
   [degree requirement](https://www.cs.purdue.edu/undergraduate/curriculum/bachelor.html)
   for CS 24000.
-- The check uses course order, the planner's equivalences and the chosen
+- The check uses course order, Banner's listed options and the chosen
   credit limit, capped at nine for summer. It assumes planned courses will
   be completed successfully. It does not propagate an unmet prerequisite
   through every later course, predict offerings, check individual grades,
@@ -79,8 +77,12 @@ are needed. There is no write to the saved plan.
 }
 ```
 
-Each option returns the selected course's audit check, term load and cap,
-a duplicate indicator, newly blocked courses and resolved conflicts. If the
+The top-level `source` object identifies the selected record, term, check
+time, official link and timing notes. Each option returns the selected
+course's audit check, term load and cap,
+a duplicate indicator, newly blocked courses and resolved conflicts. The
+`review` list identifies other courses that would newly depend on placement
+or a same-term assumption. If the
 best alternative for another failing course loses more prerequisites, the
 response tags it `already_blocked`. Resolved entries carry the former
 failure. The UI prevents new same-term duplicates but keeps separate attempts
@@ -109,3 +111,5 @@ node tests/browser.cjs
 ```
 
 Use `node tests/browser.cjs --screens` to regenerate the three demo screenshots.
+Add `--live` to exercise real course lookup and refresh, including the
+subsequent audit. This option needs network access and the Python dependencies.

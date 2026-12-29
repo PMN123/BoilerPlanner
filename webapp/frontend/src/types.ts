@@ -72,6 +72,7 @@ export interface MoveOption {
   check: PrereqCheck;
   blocked: { uid: string; check: PrereqCheck; already_blocked?: boolean }[];
   resolved: { uid: string; check: PrereqCheck }[];
+  review: { uid: string; check: PrereqCheck }[];
 }
 
 export interface MovePreview {
@@ -79,6 +80,14 @@ export interface MovePreview {
   code: string;
   from_term: string;
   catalog_term: string;
+  source: {
+    kind: "banner" | "archive" | "missing";
+    term?: string;
+    label?: string;
+    checked_at?: string;
+    url?: string;
+    notes: string[];
+  };
   options: MoveOption[];
 }
 

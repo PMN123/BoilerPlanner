@@ -28,7 +28,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 import engine
 import scheduler
-from catalog import Catalog, audit_prerequisites
+from catalog import Catalog, audit_prerequisites, catalog_data
 from move_preview import preview_moves
 from programs_store import ProgramStore
 
@@ -101,15 +101,17 @@ def semester_loads(plan: dict) -> list[dict]:
     return loads
 
 
-def check_timing(completed: list[dict], semesters: list[dict]) -> dict:
+def check_timing(completed: list[dict], semesters: list[dict], catalog: Catalog | None = None) -> dict:
     """One interpretation of the catalog for both regular audits and trial moves."""
-    checks = audit_prerequisites(CATALOG, completed, semesters)["checks"]
+    checks = audit_prerequisites(catalog or CATALOG, completed, semesters)["checks"]
     for check in checks:
         # Keep the board's placement assumption explicit. This is not completed credit.
         missing = check.get("missing_best_alternative") or []
-        if missing and all((engine.code_number(label) or 99999) < 10000 for label in missing):
+        if check["status"] == "unsatisfied" and missing and all(
+            label.startswith("Placement: ") for label in missing
+        ):
             check.update(ok=True, status="placement_assumed")
-        elif check.get("raw_prerequisites_text") and not check.get("expression"):
+        elif check["status"] != "ambiguous" and check.get("raw_prerequisites_text") and not check.get("expression"):
             check.update(ok=False, status="unparsed", warnings=["Could not interpret the prerequisite rule."])
 
     # Build the summary *after* classifying placement and unreadable rules.
@@ -138,8 +140,9 @@ def run_audit(plan: dict) -> dict:
 
     overlaps = {code: progs for code, progs in used_by.items() if len(progs) > 1}
 
-    prereq = check_timing(plan.get("completed", []), plan.get("semesters", []))
-    edges = CATALOG.dependency_edges(plan.get("completed", []), plan.get("semesters", []))
+    snapshot = CATALOG.snapshot()
+    prereq = check_timing(plan.get("completed", []), plan.get("semesters", []), snapshot)
+    edges = snapshot.dependency_edges(plan.get("completed", []), plan.get("semesters", []))
     # Reconcile term-order edges with the concurrency- and AND/OR-aware legacy check:
     # a backward edge is only a real violation if its target actually fails that check
     # (this clears false positives where a prereq is allowed to be taken concurrently).
@@ -258,8 +261,7 @@ class Handler(BaseHTTPRequestHandler):
             if summary:
                 return self._json({"course": summary, "cached": True})
             result = CATALOG.ensure_course(code)
-            status = 200 if result.get("ok") else 404
-            return self._json(result, status)
+            return self._json(result, result.get("status", 200))
         return self._json({"error": "not found"}, 404)
 
     def do_POST(self):
@@ -273,23 +275,27 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({"error": f"audit failed: {exc}"}, 500)
         if path == "/api/courses/ensure":
             body = self._read_json()
-            code = body.get("code", "")
-            if not code:
-                return self._json({"error": "code required"}, 400)
-            return self._json(CATALOG.ensure_course(code))
+            if (not isinstance(body, dict) or not isinstance(body.get("code"), str)
+                    or len(body["code"]) > 24 or not isinstance(body.get("refresh", False), bool)):
+                return self._json({"ok": False, "error": "Expected a course code and optional refresh flag."}, 400)
+            result = CATALOG.ensure_course(body["code"], body.get("term"), refresh=body.get("refresh", False))
+            return self._json(result, result.get("status", 200))
         if path == "/api/courses/ensure-batch":
             body = self._read_json()
-            codes = body.get("codes", [])
-            if not isinstance(codes, list):
-                return self._json({"error": "codes must be a list"}, 400)
+            codes = body.get("codes") if isinstance(body, dict) else None
+            if (not isinstance(codes, list) or len(codes) > 200
+                    or any(not isinstance(c, str) or len(c) > 24 for c in codes)):
+                return self._json({"error": "Expected at most 200 course codes."}, 400)
             return self._json(CATALOG.ensure_many(codes))
         if path == "/api/plan/preview-move":
+            snapshot = CATALOG.snapshot()
             try:
-                result = preview_moves(self._read_json(), check_timing)
+                result = preview_moves(self._read_json(), lambda a, b: check_timing(a, b, snapshot))
             except ValueError as exc:
                 return self._json({"error": str(exc)}, 400)
-            record = CATALOG.get(result["code"]) or {}
-            result["catalog_term"] = record.get("term_label") or CATALOG.term
+            record = snapshot.get(result["code"])
+            result["source"] = catalog_data.source(record)
+            result["catalog_term"] = result["source"].get("label") or snapshot.term
             return self._json(result)
         if path == "/api/plan/scaffold":
             body = self._read_json()

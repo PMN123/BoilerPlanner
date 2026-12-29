@@ -98,7 +98,7 @@ def preview_moves(plan: dict, check_plan: Callable[[list[dict], list[dict]], dic
             board[term] = destination
             candidate = audit([{"term": t, "courses": rows} for t, rows in board.items()])
 
-        blocked, resolved = [], []
+        blocked, resolved, review = [], [], []
         for key, (other_term, other_code, _) in cards.items():
             if key == uid or not other_code:
                 continue
@@ -106,6 +106,9 @@ def preview_moves(plan: dict, check_plan: Callable[[list[dict], list[dict]], dic
             after = candidate[other_term, other_code]
             if before["ok"] and not after["ok"]:
                 blocked.append({"uid": key, "check": after})
+            elif (after.get("status") in {"timing_assumed", "placement_assumed"}
+                  and before.get("status") != after["status"]):
+                review.append({"uid": key, "check": after})
             elif not before["ok"] and after["ok"]:
                 resolved.append({"uid": key, "check": before})
             elif not after["ok"] and len(after.get("missing_best_alternative", [])) > len(
@@ -123,5 +126,6 @@ def preview_moves(plan: dict, check_plan: Callable[[list[dict], list[dict]], dic
             "check": candidate[term, code],
             "blocked": blocked,
             "resolved": resolved,
+            "review": review,
         })
     return {"uid": uid, "code": code, "from_term": source, "options": options}

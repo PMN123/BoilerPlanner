@@ -1,0 +1,1735 @@
+{
+  "courses": {
+    "BIOL 11000": {
+      "checked_at": "2026-12-29T07:24:34+00:00",
+      "credits": {
+        "max": 4.0,
+        "min": 4.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "Fundamentals Of Biology I"
+    },
+    "BIOL 11100": {
+      "checked_at": "2026-12-29T07:24:37+00:00",
+      "credits": {
+        "max": 4.0,
+        "min": 4.0
+      },
+      "effective_term": "202210",
+      "prerequisites_text": "Undergraduate level BIOL 11000 Minimum Grade of D-",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Fundamentals Of Biology II"
+    },
+    "BIOL 12100": {
+      "checked_at": "2026-12-29T07:24:39+00:00",
+      "credits": {
+        "max": 2.0,
+        "min": 2.0
+      },
+      "effective_term": "202720",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "Biology I: Diversity, Ecology, And Behavior"
+    },
+    "BIOL 13100": {
+      "checked_at": "2026-12-29T07:24:42+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202720",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "Biology II: Development, Structure, And Function Of Organisms"
+    },
+    "BIOL 20100": {
+      "checked_at": "2026-12-29T07:24:46+00:00",
+      "credits": {
+        "max": 2.0,
+        "min": 2.0
+      },
+      "effective_term": "202210",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "Human Anatomy And Physiology"
+    },
+    "BIOL 20200": {
+      "checked_at": "2026-12-29T07:24:48+00:00",
+      "credits": {
+        "max": 2.0,
+        "min": 2.0
+      },
+      "effective_term": "202210",
+      "prerequisites_text": "Undergraduate level BIOL 20100 Minimum Grade of D- or Undergraduate level BIOL 20300 Minimum Grade of D-",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Human Anatomy And Physiology"
+    },
+    "CHM 11500": {
+      "checked_at": "2026-12-29T07:24:55+00:00",
+      "concurrent_from": "Fall 2026",
+      "credits": {
+        "max": 4.0,
+        "min": 4.0
+      },
+      "effective_term": "202720",
+      "prerequisites_text": "(Undergraduate level MA 15900 Minimum Grade of D or Undergraduate level MA 15800 Minimum Grade of D or Undergraduate level MA 15400 Minimum Grade of D or Undergraduate level MATH 15400 Minimum Grade of D or Undergraduate level MA 16100 Minimum Grade of D [may be taken concurrently] or Undergraduate level MA 16500 Minimum Grade of D [may be taken concurrently] or Undergraduate level MA 22300 Minimum Grade of D [may be taken concurrently] or Undergraduate level MA 23100 Minimum Grade of D [may be taken concurrently] or Undergraduate level MA 16010 Minimum Grade of D [may be taken concurrently]) or [Placement: ALEKS Math Assessment 075] or [Placement: SATR Math 620] or [Placement: SAT Mathematics 600] or [Placement: ACT Math 26]",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "General Chemistry"
+    },
+    "CHM 11600": {
+      "checked_at": "2026-12-29T07:24:58+00:00",
+      "credits": {
+        "max": 4.0,
+        "min": 4.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "Undergraduate level CHM 11200 Minimum Grade of B or Undergraduate level CHM 11500 Minimum Grade of D or Undergraduate level CHM 12500 Minimum Grade of D or Undergraduate level CHM 10901 Minimum Grade of D or Undergraduate level CHM 12901 Minimum Grade of D or Undergraduate level CHM 12300 Minimum Grade of D or Undergraduate level CHM 13500 Minimum Grade of D or ( Undergraduate level CHEM C1050 Minimum Grade of D and Undergraduate level CHEM C1250 Minimum Grade of D ) or ( Undergraduate level CHEM C1010 Minimum Grade of D and Undergraduate level CHEM C1210 Minimum Grade of D )",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "General Chemistry"
+    },
+    "CHM 12500": {
+      "checked_at": "2026-12-29T07:25:04+00:00",
+      "concurrent_from": "Fall 2026",
+      "credits": {
+        "max": 5.0,
+        "min": 5.0
+      },
+      "effective_term": "202310",
+      "prerequisites_text": "Undergraduate level MA 15900 Minimum Grade of D [may be taken concurrently] or Undergraduate level MA 15800 Minimum Grade of D [may be taken concurrently] or Undergraduate level MA 16100 Minimum Grade of D [may be taken concurrently] or Undergraduate level MA 16300 Minimum Grade of D [may be taken concurrently] or Undergraduate level MATH 16300 Minimum Grade of D [may be taken concurrently] or Undergraduate level MA 16700 Minimum Grade of D [may be taken concurrently] or Undergraduate level MA 16500 Minimum Grade of D [may be taken concurrently] or (Undergraduate level MA 15300 Minimum Grade of D [may be taken concurrently] and Undergraduate level MA 15400 Minimum Grade of D [may be taken concurrently]) or (Undergraduate level MA 14700 Minimum Grade of D [may be taken concurrently] and Undergraduate level MA 14800 Minimum Grade of D [may be taken concurrently]) or (Undergraduate level MA 22100 Minimum Grade of D [may be taken concurrently] and (Undergraduate level MA 22200 Minimum Grade of D [may be taken concurrently] or Undergraduate level MA 16021 Minimum Grade of D [may be taken concurrently]) ) or (Undergraduate level MA 22300 Minimum Grade of D [may be taken concurrently] and Undergraduate level MA 22400 Minimum Grade of D [may be taken concurrently]) or Undergraduate level MA 16010 Minimum Grade of D [may be taken concurrently] or Undergraduate level MA 23100 Minimum Grade of D or [Placement: ALEKS Math Assessment 075] or [Placement: SAT Mathematics 600] or [Placement: ACT Math 26] or [Placement: SATR Math 620]",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nBiochemistry (Chemistry)\nChemistry\nChemistry (ACS)\nScience Education",
+      "rule_format": "base",
+      "title": "Introduction To Chemistry I"
+    },
+    "CHM 12600": {
+      "checked_at": "2026-12-29T07:25:07+00:00",
+      "credits": {
+        "max": 5.0,
+        "min": 5.0
+      },
+      "effective_term": "202630",
+      "prerequisites_text": "Undergraduate level CHM 12500 Minimum Grade of D or Undergraduate level CHM 13500 Minimum Grade of D or Undergraduate level CHM 11500 Minimum Grade of D or ( Undergraduate level CHEM C1050 Minimum Grade of D and Undergraduate level CHEM C1250 Minimum Grade of D ) or ( Undergraduate level CHM 11510 Minimum Grade of D and Undergraduate level CHM 11520 Minimum Grade of D )",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Introduction To Chemistry II"
+    },
+    "CHM 25500": {
+      "checked_at": "2026-12-29T07:25:10+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202620",
+      "prerequisites_text": "( ( Undergraduate level CHM 11200 Minimum Grade of B or Undergraduate level CHM 11600 Minimum Grade of D or Undergraduate level CHM 11610 Minimum Grade of D or Undergraduate level CHM 12901 Minimum Grade of D or Undergraduate level CHM 12600 Minimum Grade of D or Undergraduate level CHM 13600 Minimum Grade of D ) ) or ( Undergraduate level CHEM C1060 Minimum Grade of D and Undergraduate level CHEM C1260 Minimum Grade of D ) or ( Undergraduate level CHEM C1020 Minimum Grade of D and Undergraduate level CHEM C1220 Minimum Grade of B )",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Organic Chemistry For The Life Sciences I"
+    },
+    "CHM 25600": {
+      "checked_at": "2026-12-29T07:25:14+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202420",
+      "prerequisites_text": "Undergraduate level CHM 25500 Minimum Grade of C- or Undergraduate level CHM 26100 Minimum Grade of D or Undergraduate level CHEM C3410 Minimum Grade of D or Undergraduate level CHM 26505 Minimum Grade of D or Undergraduate level MCMP 20400 Minimum Grade of C- or Undergraduate level PHSC 20400 Minimum Grade of C-",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Organic Chemistry For The Life Sciences II"
+    },
+    "COM 11400": {
+      "checked_at": "2026-12-29T07:25:20+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "Fundamentals Of Speech Communication"
+    },
+    "CS 15900": {
+      "checked_at": "2026-12-29T07:19:25+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "C Programming"
+    },
+    "CS 17300": {
+      "checked_at": "2026-12-29T07:19:28+00:00",
+      "credits": {
+        "max": 1.0,
+        "min": 1.0
+      },
+      "effective_term": "202720",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "AI Competency"
+    },
+    "CS 17600": {
+      "checked_at": "2026-12-29T07:19:32+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "Data Engineering In Python"
+    },
+    "CS 17700": {
+      "checked_at": "2026-12-29T07:19:34+00:00",
+      "credits": {
+        "max": 4.0,
+        "min": 4.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": null,
+      "restrictions_text": "Cannot be enrolled in one of the following Programs:\nComputer Science-BS",
+      "rule_format": "none",
+      "title": "Programming With Multimedia Objects"
+    },
+    "CS 18000": {
+      "checked_at": "2026-12-29T07:18:54+00:00",
+      "concurrent_from": "Fall 2026",
+      "credits": {
+        "max": 4.0,
+        "min": 4.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "Undergraduate level MA 16100 Minimum Grade of C [may be taken concurrently] or Undergraduate level MA 16300 Minimum Grade of C [may be taken concurrently] or Undergraduate level MA 16500 Minimum Grade of C [may be taken concurrently] or Undergraduate level MATH 16500 Minimum Grade of C [may be taken concurrently] or Undergraduate level MA 16700 Minimum Grade of C [may be taken concurrently] or (Undergraduate level MA 22100 Minimum Grade of C and (Undergraduate level MA 22200 Minimum Grade of C or Undergraduate level MA 16021 Minimum Grade of C) ) or (Undergraduate level MA 22300 Minimum Grade of C and Undergraduate level MA 22400 Minimum Grade of C) or (Undergraduate level MA 16010 Minimum Grade of C and Undergraduate level MA 16020 Minimum Grade of C)",
+      "restrictions_text": "Must be enrolled in one of the following Fields of Study (Major, Minor or Concentration):\nComputer Science\nComputer Science Honors\nData Science\nData Science First Year\nData Science\nIM/Computer Science\nMathematics-Computer Science",
+      "rule_format": "base",
+      "title": "Problem Solving And Object-Oriented Programming"
+    },
+    "CS 18200": {
+      "checked_at": "2026-12-29T07:18:57+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "( Course or Test: CS 17600 Minimum Grade of C May not be taken concurrently. ) or ( Course or Test: CS 18000 Minimum Grade of C May not be taken concurrently. ) and ( Course or Test: MA 16100 Minimum Grade of C May not be taken concurrently. ) or ( Course or Test: MA 16300 Minimum Grade of C May not be taken concurrently. ) or ( Course or Test: MA 16500 Minimum Grade of C May not be taken concurrently. ) or ( Course or Test: MA 16700 Minimum Grade of C May not be taken concurrently. ) or ( Course or Test: MA 22100 Minimum Grade of C May not be taken concurrently. and Course or Test: MA 22200 Minimum Grade of C May not be taken concurrently. ) or ( Course or Test: MA 16021 Minimum Grade of C May not be taken concurrently. ) or ( Course or Test: MA 22300 Minimum Grade of C May not be taken concurrently. and Course or Test: MA 22400 Minimum Grade of C May not be taken concurrently. ) or ( Course or Test: MA 16010 Minimum Grade of C May not be taken concurrently. and Course or Test: MA 16020 Minimum Grade of C May not be taken concurrently. ) or ( Course or Test: MATH 16500 Minimum Grade of C May not be taken concurrently. )",
+      "restrictions_text": "Must be enrolled in one of the following Fields of Study (Major, Minor or Concentration):\nComputer Science\nComputer Science Honors\nData Science\nData Science First Year\nData Science\nIM/Computer Science",
+      "rule_format": "area",
+      "title": "Foundations Of Computer Science"
+    },
+    "CS 19300": {
+      "checked_at": "2026-12-29T07:19:22+00:00",
+      "credits": {
+        "max": 1.0,
+        "min": 1.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": null,
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nComputer Science\nComputer Science Honors\nData Science First Year",
+      "rule_format": "none",
+      "title": "Tools"
+    },
+    "CS 24000": {
+      "checked_at": "2026-12-29T07:19:00+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202520",
+      "prerequisites_text": "Undergraduate level CS 18000 Minimum Grade of C",
+      "restrictions_text": "Must be enrolled in one of the following Fields of Study (Major, Minor or Concentration):\nComputer Science\nComputer Science Honors\nData Science\nData Science First Year\nData Science\nIM/Computer Science\nMathematics-Computer Science",
+      "rule_format": "base",
+      "title": "Programming In C"
+    },
+    "CS 24200": {
+      "checked_at": "2026-12-29T07:19:16+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202610",
+      "prerequisites_text": "( Undergraduate level CS 18000 Minimum Grade of C or Undergraduate level CS 17600 Minimum Grade of C ) and Undergraduate level CS 18200 Minimum Grade of C and Undergraduate level CS 38003 Minimum Grade of C and ( Undergraduate level STAT 35500 Minimum Grade of C or Undergraduate level STAT 35000 Minimum Grade of C )",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nData Science\nData Science",
+      "rule_format": "base",
+      "title": "Introduction To Data Science"
+    },
+    "CS 25000": {
+      "checked_at": "2026-12-29T07:19:10+00:00",
+      "credits": {
+        "max": 4.0,
+        "min": 4.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "Undergraduate level CS 18200 Minimum Grade of C and Undergraduate level CS 24000 Minimum Grade of C",
+      "restrictions_text": "Must be enrolled in one of the following Fields of Study (Major, Minor or Concentration):\nComputer Science\nComputer Science Honors\nData Science\nData Science First Year\nData Science\nMathematics-Computer Science",
+      "rule_format": "base",
+      "title": "Computer Architecture"
+    },
+    "CS 25100": {
+      "checked_at": "2026-12-29T07:18:47+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": "Undergraduate level CS 18200 Minimum Grade of C and ( Undergraduate level CS 24000 Minimum Grade of C or Undergraduate level CS 24200 Minimum Grade of C or Undergraduate level STAT 24200 Minimum Grade of C )",
+      "restrictions_text": "Must be enrolled in one of the following Fields of Study (Major, Minor or Concentration):\nComputer Science\nComputer Science Honors\nData Science\nData Science\nIM/Computer Science\nMathematics-Computer Science",
+      "rule_format": "base",
+      "title": "Data Structures And Algorithms"
+    },
+    "CS 25200": {
+      "checked_at": "2026-12-29T07:18:51+00:00",
+      "credits": {
+        "max": 4.0,
+        "min": 4.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "Undergraduate level CS 25000 Minimum Grade of C and Undergraduate level CS 25100 Minimum Grade of C",
+      "restrictions_text": "Must be enrolled in one of the following Fields of Study (Major, Minor or Concentration):\nComputer Science\nComputer Science Honors\nData Science\nData Science First Year\nData Science\nIM/Computer Science",
+      "rule_format": "base",
+      "title": "Systems Programming"
+    },
+    "CS 25300": {
+      "checked_at": "2026-12-29T07:19:19+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202620",
+      "prerequisites_text": "Undergraduate level CS 18200 Minimum Grade of C and ( Undergraduate level CS 38003 Minimum Grade of C or Undergraduate level CS 17600 Minimum Grade of C ) and ( Undergraduate level CS 24200 Minimum Grade of C or Undergraduate level CS 24300 Minimum Grade of C or Undergraduate level STAT 24200 Minimum Grade of C )",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nArtificial Intelligence\nArtificial Intelligence\nData Science\nData Science\nData Science",
+      "rule_format": "base",
+      "title": "Data Structures And Algorithms For DS/AI"
+    },
+    "CS 30700": {
+      "checked_at": "2026-12-29T07:19:37+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "Undergraduate level CS 25100 Minimum Grade of C or Undergraduate level CS 25300 Minimum Grade of C",
+      "restrictions_text": "Must be enrolled in one of the following Fields of Study (Major, Minor or Concentration):\nComputer Science\nComputer Science Honors\nData Science\nData Science",
+      "rule_format": "base",
+      "title": "Software Engineering I"
+    },
+    "CS 31100": {
+      "checked_at": "2026-12-29T07:19:40+00:00",
+      "credits": {
+        "max": 2.0,
+        "min": 2.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "Undergraduate level CS 21100 Minimum Grade of C or Undergraduate level CS 38100 Minimum Grade of C",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nComputer Science\nComputer Science Honors\nData Science\nData Science First Year",
+      "rule_format": "base",
+      "title": "Competitive Programming II"
+    },
+    "CS 31400": {
+      "checked_at": "2026-12-29T07:19:43+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "( Undergraduate level CS 18000 Minimum Grade of C or Undergraduate level CS 17700 Minimum Grade of C or Undergraduate level CS 15800 Minimum Grade of C or Undergraduate level CS 15900 Minimum Grade of C ) and ( Undergraduate level MA 26200 Minimum Grade of C or Undergraduate level MATH 26200 Minimum Grade of C or Undergraduate level MA 26500 Minimum Grade of C or Undergraduate level MA 35000 Minimum Grade of C or Undergraduate level MA 35100 Minimum Grade of C )",
+      "restrictions_text": "Must be enrolled in one of the following Programs:\nComputer Science-BS\nMathematics-BS\nMathematics Teaching-BS",
+      "rule_format": "base",
+      "title": "Numerical Methods"
+    },
+    "CS 33400": {
+      "checked_at": "2026-12-29T07:19:49+00:00",
+      "concurrent_from": "Fall 2026",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "(Undergraduate level MA 26500 Minimum Grade of C or Undergraduate level MA 35000 Minimum Grade of C or Undergraduate level MA 35100 Minimum Grade of C) and (Undergraduate level CS 24000 Minimum Grade of C or (Undergraduate level ECE 26400 Minimum Grade of C or Undergraduate level EE 26400 Minimum Grade of C) and (Undergraduate level ECE 36800 Minimum Grade of C [may be taken concurrently]) or Undergraduate level EE 36800 Minimum Grade of C)",
+      "restrictions_text": "Must be enrolled in one of the following Programs:\nComputer Engr-BSE\nComputer Science-BS\nElect Comp Engr-BSE",
+      "rule_format": "base",
+      "title": "Fundamentals Of Computer Graphics"
+    },
+    "CS 34800": {
+      "checked_at": "2026-12-29T07:19:53+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "Undergraduate level CS 25100 Minimum Grade of C or Undergraduate level CS 25300 Minimum Grade of C or Undergraduate level ECE 36800 Minimum Grade of C or Undergraduate level EE 36800 Minimum Grade of C",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nComputer Science\nComputer Science Honors\nData Science\nData Science",
+      "rule_format": "base",
+      "title": "Information Systems"
+    },
+    "CS 35200": {
+      "checked_at": "2026-12-29T07:19:56+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "Undergraduate level CS 25100 Minimum Grade of C and Undergraduate level CS 25200 Minimum Grade of C",
+      "restrictions_text": "Must be enrolled in one of the following Programs:\nComputer Science-BS",
+      "rule_format": "base",
+      "title": "Compilers: Principles And Practice"
+    },
+    "CS 35300": {
+      "checked_at": "2026-12-29T07:19:59+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "Undergraduate level CS 25100 Minimum Grade of C and Undergraduate level CS 25200 Minimum Grade of C and Undergraduate level CS 35200 Minimum Grade of C",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nComputer Science\nComputer Science Honors\nComputer Sci/Softwr Engr",
+      "rule_format": "base",
+      "title": "Principles Of Concurrency And Parallelism"
+    },
+    "CS 35400": {
+      "checked_at": "2026-12-29T07:19:13+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "Undergraduate level CS 25100 Minimum Grade of C and Undergraduate level CS 25200 Minimum Grade of C",
+      "restrictions_text": "Must be enrolled in one of the following Programs:\nComputer Science-BS",
+      "rule_format": "base",
+      "title": "Operating Systems"
+    },
+    "CS 35500": {
+      "checked_at": "2026-12-29T07:20:02+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "Undergraduate level CS 25100 Minimum Grade of C or Undergraduate level CS 25300 Minimum Grade of C or ( Undergraduate level ECE 36800 Minimum Grade of C or Undergraduate level EE 36800 Minimum Grade of C ) and ( Undergraduate level MA 26500 Minimum Grade of C or Undergraduate level MA 35000 Minimum Grade of C or Undergraduate level MA 35100 Minimum Grade of C or Undergraduate level MA 26200 Minimum Grade of C or Undergraduate level MATH 26200 Minimum Grade of C or Undergraduate level STAT 35000 Minimum Grade of C ) or Undergraduate level STAT 51100 Minimum Grade of C",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nComputer Science\nComputer Science Honors\nData Science\nData Science",
+      "rule_format": "base",
+      "title": "Introduction To Cryptography"
+    },
+    "CS 37300": {
+      "checked_at": "2026-12-29T07:20:05+00:00",
+      "concurrent_from": "Fall 2026",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "Undergraduate level CS 18200 Minimum Grade of C and (Undergraduate level CS 25100 Minimum Grade of C or Undergraduate level CS 25300 Minimum Grade of C) and (Undergraduate level STAT 35000 Minimum Grade of C [may be taken concurrently] or Undergraduate level STAT 35500 Minimum Grade of C [may be taken concurrently] or Undergraduate level STAT 51100 Minimum Grade of C [may be taken concurrently])",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nComputer Science\nComputer Science Honors\nData Science\nData Science",
+      "rule_format": "base",
+      "title": "Data Mining And Machine Learning"
+    },
+    "CS 38100": {
+      "checked_at": "2026-12-29T07:20:08+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "( Undergraduate level CS 25100 Minimum Grade of C or Undergraduate level CS 25300 Minimum Grade of C or Undergraduate level ECE 36800 Minimum Grade of C or Undergraduate level EE 36800 Minimum Grade of C or Undergraduate level ECE 36900 Minimum Grade of C or Undergraduate level EE 36900 Minimum Grade of C ) and ( Undergraduate level MA 26100 Minimum Grade of C or Undergraduate level MA 17200 Minimum Grade of C or Undergraduate level MA 17400 Minimum Grade of C or Undergraduate level MA 26100 Minimum Grade of C or Undergraduate level MA 18200 Minimum Grade of C or Undergraduate level MA 27101 Minimum Grade of C or Undergraduate level MA 26300 Minimum Grade of C or Undergraduate level MA 27100 Minimum Grade of C )",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nComputer Science\nComputer Science Honors\nData Science\nData Science",
+      "rule_format": "base",
+      "title": "Introduction To The Analysis Of Algorithms"
+    },
+    "CS 39000": {
+      "checked_at": "2026-12-29T07:20:12+00:00",
+      "credits": {
+        "max": 5.0,
+        "min": 1.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "Topics In Computer Sciences"
+    },
+    "CS 39700": {
+      "checked_at": "2026-12-29T07:20:15+00:00",
+      "credits": {
+        "max": 0.0,
+        "min": 0.0
+      },
+      "effective_term": "202520",
+      "prerequisites_text": null,
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nComputer Science Honors",
+      "rule_format": "none",
+      "title": "Honors Seminar"
+    },
+    "CS 41100": {
+      "checked_at": "2026-12-29T07:20:18+00:00",
+      "credits": {
+        "max": 2.0,
+        "min": 2.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "Undergraduate level CS 31100 Minimum Grade of C",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nComputer Science\nComputer Science Honors\nData Science\nData Science First Year",
+      "rule_format": "base",
+      "title": "Competitive Programming III"
+    },
+    "CS 42200": {
+      "checked_at": "2026-12-29T07:20:21+00:00",
+      "concurrent_from": "Fall 2026",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": "Undergraduate level CS 35400 Minimum Grade of C [may be taken concurrently] or (Undergraduate level ECE 46900 Minimum Grade of C or Undergraduate level EE 46900 Minimum Grade of C) and Undergraduate level CS 25100 Minimum Grade of C and Undergraduate level CS 25200 Minimum Grade of C",
+      "restrictions_text": "Must be enrolled in one of the following Programs:\nComputer Science-BS",
+      "rule_format": "base",
+      "title": "Computer Networks"
+    },
+    "CS 43900": {
+      "checked_at": "2026-12-29T07:31:37+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "( Undergraduate level CS 25100 Minimum Grade of C or Undergraduate level CS 25300 Minimum Grade of C )",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nComputer Science\nComputer Science Honors",
+      "rule_format": "base",
+      "title": "Introduction To Data Visualization"
+    },
+    "CS 44000": {
+      "checked_at": "2026-12-29T07:20:45+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "Undergraduate level CS 37300 Minimum Grade of C and Undergraduate level STAT 41700 Minimum Grade of C",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nData Science\nData Science\nData Science",
+      "rule_format": "base",
+      "title": "Large Scale Data Analytics"
+    },
+    "CS 44800": {
+      "checked_at": "2026-12-29T07:20:48+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "( Undergraduate level CS 25100 Minimum Grade of C or Undergraduate level CS 25300 Minimum Grade of C )",
+      "restrictions_text": "Must be enrolled in one of the following Programs:\nComputer Science-BS",
+      "rule_format": "base",
+      "title": "Introduction To Relational Database Systems"
+    },
+    "CS 45600": {
+      "checked_at": "2026-12-29T07:20:52+00:00",
+      "concurrent_from": "Fall 2026",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "Undergraduate level CS 35200 Minimum Grade of C [may be taken concurrently]",
+      "restrictions_text": "Must be enrolled in one of the following Programs:\nComputer Science-BS",
+      "rule_format": "base",
+      "title": "Programming Languages"
+    },
+    "CS 45800": {
+      "checked_at": "2026-12-29T07:20:58+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202620",
+      "prerequisites_text": "Undergraduate level CS 25100 Minimum Grade of C or Undergraduate level CS 25300 Minimum Grade of C",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Introduction To Robotics"
+    },
+    "CS 47100": {
+      "checked_at": "2026-12-29T07:21:00+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "Undergraduate level CS 25100 Minimum Grade of C or Undergraduate level CS 25300 Minimum Grade of C or Undergraduate level ECE 36800 Minimum Grade of C",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nComputer Science\nComputer Science Honors\nData Science\nData Science",
+      "rule_format": "base",
+      "title": "Introduction To Artificial Intelligence"
+    },
+    "CS 47300": {
+      "checked_at": "2026-12-29T07:21:03+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "Undergraduate level CS 25100 Minimum Grade of C or Undergraduate level CS 25300 Minimum Grade of C or Undergraduate level ECE 36800 Minimum Grade of C",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nComputer Science\nComputer Science Honors\nData Science\nData Science",
+      "rule_format": "base",
+      "title": "Web Information Search And Management"
+    },
+    "CS 47500": {
+      "checked_at": "2026-12-29T07:21:06+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "Undergraduate level CS 25100 Minimum Grade of C or Undergraduate level CS 25300 Minimum Grade of C",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Human-Computer Interaction"
+    },
+    "CS 47800": {
+      "checked_at": "2026-12-29T07:21:08+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "( Undergraduate level BIOL 23100 Minimum Grade of C or Undergraduate level BIOL 23000 Minimum Grade of C ) and Undergraduate level BIOL 24100 Minimum Grade of C and Undergraduate level CS 18000 Minimum Grade of C",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Introduction To Bioinformatics"
+    },
+    "CS 48300": {
+      "checked_at": "2026-12-29T07:21:11+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "Undergraduate level CS 38100 Minimum Grade of C",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Introduction To The Theory Of Computation"
+    },
+    "CS 49000": {
+      "checked_at": "2026-12-29T07:21:13+00:00",
+      "credits": {
+        "max": 5.0,
+        "min": 1.0
+      },
+      "effective_term": "202720",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "Topics In Computer Sciences For Undergraduates"
+    },
+    "CS 49700": {
+      "checked_at": "2026-12-29T07:21:17+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202520",
+      "prerequisites_text": null,
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nComputer Science Honors\nMust be enrolled in one of the following Classes:\nJunior: 60 - 74 hours\nJunior: 75 - 89 hours\nSenior 90 - 104 hours\nSenior 105+ hours",
+      "rule_format": "none",
+      "title": "Honors Research Project"
+    },
+    "CS 51400": {
+      "checked_at": "2026-12-29T07:21:20+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202210",
+      "prerequisites_text": "( Student Attribute: GR May not be taken concurrently. ) or ( Course or Test: CS 31400 Minimum Grade of D- May not be taken concurrently. )",
+      "restrictions_text": "Must be enrolled in one of the following Levels:\nGraduate",
+      "rule_format": "area",
+      "title": "Numerical Analysis"
+    },
+    "CS 51500": {
+      "checked_at": "2026-12-29T07:21:23+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": "( Student Attribute: GR May not be taken concurrently. ) or ( MA 35300 Minimum Grade of B May not be taken concurrently. or MA 51100 Minimum Grade of B May not be taken concurrently. ) and ( CS 31400 Minimum Grade of B May not be taken concurrently. or MA 26500 Minimum Grade of B May not be taken concurrently. or MA 35100 Minimum Grade of B May not be taken concurrently. )",
+      "restrictions_text": "Cannot be enrolled in one of the following Classes:\nFreshman: 0 - 14 hours\nFreshman: 15 - 29 hours\nSophomore: 30 - 44 hours\nSophomore: 45 - 59 hours",
+      "rule_format": "groups",
+      "title": "Numerical Linear Algebra"
+    },
+    "CS 52000": {
+      "checked_at": "2026-12-29T07:21:25+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": "( Student Attribute: GR May not be taken concurrently. ) or ( Course or Test: MA 35100 Minimum Grade of B May not be taken concurrently. ) or ( Course or Test: MA 51100 Minimum Grade of B May not be taken concurrently. )",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nComputer Science\nCannot be enrolled in one of the following Classes:\nFreshman: 0 - 14 hours\nFreshman: 15 - 29 hours\nSophomore: 30 - 44 hours\nSophomore: 45 - 59 hours",
+      "rule_format": "area",
+      "title": "Computational Methods In Optimization"
+    },
+    "CS 52500": {
+      "checked_at": "2026-12-29T07:21:28+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": "( Student Attribute: GR May not be taken concurrently. ) or ( Course or Test: CS 25100 Minimum Grade of B May not be taken concurrently. and Course or Test: CS 25200 Minimum Grade of B May not be taken concurrently. and Course or Test: MA 26500 Minimum Grade of B May not be taken concurrently. ) or ( Course or Test: MA 35100 Minimum Grade of B May not be taken concurrently. )",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nComputer Science\nCannot be enrolled in one of the following Classes:\nFreshman: 0 - 14 hours\nFreshman: 15 - 29 hours\nSophomore: 30 - 44 hours\nSophomore: 45 - 59 hours",
+      "rule_format": "area",
+      "title": "Parallel Computing"
+    },
+    "CS 57700": {
+      "checked_at": "2026-12-29T07:21:31+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": "( Student Attribute: GR May not be taken concurrently. ) or ( CS 25100 Minimum Grade of B May not be taken concurrently. or CS 25300 Minimum Grade of B May not be taken concurrently. ) and ( MA 26500 Minimum Grade of B May not be taken concurrently. or MA 35100 Minimum Grade of B May not be taken concurrently. ) and ( CS 37300 Minimum Grade of B May not be taken concurrently. or CS 47100 Minimum Grade of B May not be taken concurrently. or CS 57800 Minimum Grade of B May not be taken concurrently. )",
+      "restrictions_text": "Must be enrolled in one of the following Programs:\nComputer Science-MS\nComputer Science-PHD\nCannot be enrolled in one of the following Classes:\nFreshman: 0 - 14 hours\nFreshman: 15 - 29 hours\nSophomore: 30 - 44 hours\nSophomore: 45 - 59 hours",
+      "rule_format": "groups",
+      "title": "Natural Language Processing"
+    },
+    "CS 57800": {
+      "checked_at": "2026-12-29T07:21:33+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": "( Student Attribute: GR May not be taken concurrently. ) or ( CS 25100 Minimum Grade of B May not be taken concurrently. or CS 25300 Minimum Grade of B May not be taken concurrently. ) and ( MA 26100 Minimum Grade of B May not be taken concurrently. or MA 26500 Minimum Grade of B May not be taken concurrently. or MA 27100 Minimum Grade of B May not be taken concurrently. or MA 35100 Minimum Grade of B May not be taken concurrently. ) and ( MA 47100 Minimum Grade of B May not be taken concurrently. or STAT 41700 Minimum Grade of B May not be taken concurrently. )",
+      "restrictions_text": "Must be enrolled in one of the following Programs:\nComputer Science-MS\nComputer Science-PHD\nComputer Science-MS\nCannot be enrolled in one of the following Classes:\nFreshman: 0 - 14 hours\nFreshman: 15 - 29 hours\nSophomore: 30 - 44 hours\nSophomore: 45 - 59 hours",
+      "rule_format": "groups",
+      "title": "Statistical Machine Learning"
+    },
+    "EAPS 10000": {
+      "checked_at": "2026-12-29T07:25:27+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202210",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "Planet Earth"
+    },
+    "ECE 30100": {
+      "checked_at": "2026-12-29T07:25:43+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "( Undergraduate level ECE 20002 Minimum Grade of C or Undergraduate level ECE 20200 Minimum Grade of C or Undergraduate level BME 30500 Minimum Grade of D- ) and ( Undergraduate level MA 26200 Minimum Grade of D- or Undergraduate level MA 36600 Minimum Grade of D- or Undergraduate level MA 26600 Minimum Grade of D- or Undergraduate level MATH 26600 Minimum Grade of D- )",
+      "restrictions_text": "Must be enrolled in one of the following Colleges:\nSchool of Biomedical Engr\nSchool of Elec & Computer Engr\nSchool of Interdisciplnry Engr",
+      "rule_format": "base",
+      "title": "Signals And Systems"
+    },
+    "ECON 21000": {
+      "checked_at": "2026-12-29T07:25:57+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "Principles Of Economics"
+    },
+    "ECON 25100": {
+      "checked_at": "2026-12-29T07:26:00+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "Microeconomics"
+    },
+    "ECON 25200": {
+      "checked_at": "2026-12-29T07:26:02+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "Macroeconomics"
+    },
+    "ENGL 10600": {
+      "checked_at": "2026-12-29T07:26:10+00:00",
+      "credits": {
+        "max": 4.0,
+        "min": 4.0
+      },
+      "effective_term": "202520",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "First Year Composition With Conferences"
+    },
+    "ENGL 10800": {
+      "checked_at": "2026-12-29T07:26:13+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202620",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "First Year Composition"
+    },
+    "ENGL 20200": {
+      "checked_at": "2026-12-29T07:26:15+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "Introduction To Literary Study"
+    },
+    "ENGL 30400": {
+      "checked_at": "2026-12-29T07:26:18+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202620",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "Advanced Composition"
+    },
+    "ENGL 42000": {
+      "checked_at": "2026-12-29T07:26:21+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202620",
+      "prerequisites_text": "Undergraduate level AMST 10100 Minimum Grade of D- or Undergraduate level COM 20400 Minimum Grade of D- or Undergraduate level EDCI 20500 Minimum Grade of D- or Undergraduate level ENG W1310 Minimum Grade of D- or Undergraduate level ENG W1320 Minimum Grade of D- or Undergraduate level ENG W1400 Minimum Grade of D- or Undergraduate level ENG W1500 Minimum Grade of D- or Undergraduate level ENGL 10100 Minimum Grade of D- or Undergraduate level ENGL 10200 Minimum Grade of D- or Undergraduate level ENGL 10300 Minimum Grade of D- or Undergraduate level ENGL 10400 Minimum Grade of D- or Undergraduate level ENGL 10500 Minimum Grade of D- or Undergraduate level ENGL 10600 Minimum Grade of D- or Undergraduate level ENGL 10800 Minimum Grade of D- or Undergraduate level ENGL 12900 Minimum Grade of D- or Undergraduate level ENGL 30400 Minimum Grade of D- or Undergraduate level ENGL 38000 Minimum Grade of D- or ENGL 1XUWC or ENGL 2XUWC or ENGL 1XILW or ENGL 1XHUW or Undergraduate level HONR 19903 Minimum Grade of D- or Undergraduate level MGMT 33500 Minimum Grade of D- or Undergraduate level SCLA 10100 Minimum Grade of D- or UND 1XUWC",
+      "restrictions_text": "Cannot be enrolled in one of the following Classes:\nFreshman: 0 - 14 hours\nFreshman: 15 - 29 hours\nSophomore: 30 - 44 hours\nSophomore: 45 - 59 hours",
+      "rule_format": "base",
+      "title": "Business Writing"
+    },
+    "FIN 30400": {
+      "checked_at": "2026-12-29T07:26:26+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": null,
+      "restrictions_text": "Cannot be enrolled in one of the following Programs:\nAccounting-BS\nAccounting Undecided\nEconomics-BS\nEconomics Undecided\nIntegrated Business Engr-BS\nManagement-BS\nManagement-BSIM\nManagement Undecided",
+      "rule_format": "none",
+      "title": "Introduction To Financial Management"
+    },
+    "FIN 41100": {
+      "checked_at": "2026-12-29T07:26:28+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": "Undergraduate level BUS F3010 Minimum Grade of C- or Undergraduate level MGMT 30400 Minimum Grade of C- or Undergraduate level MGMT 31000 Minimum Grade of C- or Undergraduate level FIN 30400 Minimum Grade of C- or Undergraduate level FIN 31000 Minimum Grade of C-",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nAccounting\nActuarial Science\nActuarial Science Honors\nBus Analytics & Info Mgmt\nEconomics Honors\nEconomics\nFinance\nGeneral Management\nHospitality & Tourism Mgmt\nIntegrated Business & Engr\nIM/Analytical Consulting\nIM/Computer Science\nIM/Economics\nIM/Economics Honors\nIM/Engineering\nIM/Financial Engineering\nIM/Mgmt Info Systems\nIM/Manufac & Svc Operations\nIM/Operations Management\nIM/Quantitative Methods\nIM/Science\nIM/Sci\nTech\nEngr & Math\nIndustrial Management\nManagement\nMarketing\nIM/Oper & Supply Chain Mgmt\nSupply Chain Info & Analytics\nSupply Chain & Operations Mgmt\nStrategy & Organiz Mgmt",
+      "rule_format": "base",
+      "title": "Investment Management"
+    },
+    "FIN 41150": {
+      "checked_at": "2026-12-29T07:26:31+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": "Undergraduate level BUS F3010 Minimum Grade of C- or Undergraduate level MGMT 30400 Minimum Grade of C- or Undergraduate level FIN 30400 Minimum Grade of C- or Undergraduate level MGMT 31000 Minimum Grade of C- or Undergraduate level FIN 31000 Minimum Grade of C-",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nAccounting\nActuarial Science\nActuarial Science Honors\nBus Analytics & Info Mgmt\nEconomics Honors\nEconomics\nFinance\nGeneral Management\nHospitality & Tourism Mgmt\nIntegrated Business & Engr\nIM/Analytical Consulting\nIM/Computer Science\nIM/Data Analytics\nIM/Economics\nIM/Economics Honors\nIM/Engineering\nIM/Financial Engineering\nIM/Mgmt Info Systems\nIM/Quantitative Methods\nIM/Science\nIM/Sci\nTech\nEngr & Math\nIndustrial Management\nManagement\nSupply Chain Info & Analytics\nSupply Chain & Operations Mgmt\nStrategy & Organiz Mgmt",
+      "rule_format": "base",
+      "title": "Futures And Options"
+    },
+    "FIN 41200": {
+      "checked_at": "2026-12-29T07:26:34+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": "Undergraduate level BUS F3010 Minimum Grade of C- or Undergraduate level FIN 30400 Minimum Grade of C- or Undergraduate level FIN 31000 Minimum Grade of C- or Undergraduate level MGMT 30400 Minimum Grade of C- or Undergraduate level MGMT 31000 Minimum Grade of C-",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nAccounting\nBus Analytics & Info Mgmt\nEconomics Honors\nEconomics\nFinance\nGeneral Management\nHospitality & Tourism Mgmt\nIntegrated Business & Engr\nIM/Analytical Consulting\nIM/Computer Science\nIM/Economics\nIM/Economics Honors\nIM/Engineering\nIM/Financial Engineering\nIM/Interdisciplinary\nIM/Mgmt Info Systems\nIM/Manufacturing Mgmt\nIM/Manufac & Svc Operations\nIM/Operations Management\nIM/Quantitative Methods\nIM/Science\nIM/Sci\nTech\nEngr & Math\nIndustrial Management\nManagement\nMarketing\nIM/Oper & Supply Chain Mgmt\nSupply Chain Info & Analytics\nSupply Chain & Operations Mgmt",
+      "rule_format": "base",
+      "title": "Financial Markets And Institutions"
+    },
+    "FIN 41220": {
+      "checked_at": "2026-12-29T07:26:36+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": "Undergraduate level MGMT 30400 Minimum Grade of C- or Undergraduate level MGMT 31000 Minimum Grade of C- or Undergraduate level FIN 30400 Minimum Grade of C- or Undergraduate level FIN 31000 Minimum Grade of C-",
+      "restrictions_text": "Must be enrolled in one of the following Programs:\nAccounting-BS\nEconomics-BS\nIntegrated Business Engr-BS\nManagement-BS\nManagement-BSIM",
+      "rule_format": "base",
+      "title": "FinTech"
+    },
+    "FIN 41250": {
+      "checked_at": "2026-12-29T07:26:39+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": "Undergraduate level MGMT 30400 Minimum Grade of C- or Undergraduate level FIN 30400 Minimum Grade of C- or Undergraduate level MGMT 31000 Minimum Grade of C- or Undergraduate level FIN 31000 Minimum Grade of C- or Undergraduate level BUS F3010 Minimum Grade of C-",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nAccounting\nActuarial Science\nActuarial Science Honors\nBus Analytics & Info Mgmt\nEconomics Honors\nEconomics\nFinance\nGeneral Management\nHospitality & Tourism Mgmt\nIntegrated Business & Engr\nIM/Analytical Consulting\nIM/Computer Science\nIM/Data Analytics\nIM/Economics\nIM/Economics Honors\nIM/Engineering\nIM/Financial Engineering\nIM/Mgmt Info Systems\nIM/Manufac & Svc Operations\nIM/Quantitative Methods\nIM/Science\nIM/Sci\nTech\nEngr & Math\nIndustrial Management\nManagement\nMarketing\nIM/Oper & Supply Chain Mgmt\nSupply Chain Info & Analytics\nSupply Chain & Operations Mgmt\nStrategy & Organiz Mgmt",
+      "rule_format": "base",
+      "title": "Fixed Income Securities"
+    },
+    "FIN 41300": {
+      "checked_at": "2026-12-29T07:26:42+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": "Undergraduate level MGMT 30400 Minimum Grade of C- or Undergraduate level FIN 30400 Minimum Grade of C- or Undergraduate level MGMT 31000 Minimum Grade of C- or Undergraduate level FIN 31000 Minimum Grade of C- or Undergraduate level BUS F3010 Minimum Grade of C-",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nAccounting\nActuarial Science\nActuarial Science Honors\nEconomics Honors\nEconomics\nFinance\nGeneral Management\nHospitality & Tourism Mgmt\nIntegrated Business & Engr\nIM/Analytical Consulting\nIM/Computer Science\nIM/Data Analytics\nIM/Economics\nIM/Economics Honors\nIM/Engineering\nIM/Financial Engineering\nIM/Mgmt Info Systems\nIM/Manufac & Svc Operations\nIM/Operations Management\nIM/Quantitative Methods\nIM/Science\nIM/Sci\nTech\nEngr & Math\nIndustrial Management\nManagement\nMarketing\nIM/Oper & Supply Chain Mgmt\nSupply Chain Info & Analytics\nSupply Chain & Operations Mgmt\nStrategy & Organiz Mgmt",
+      "rule_format": "base",
+      "title": "Corporate Finance"
+    },
+    "FIN 41310": {
+      "checked_at": "2026-12-29T07:26:45+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": "Undergraduate level MGMT 30400 Minimum Grade of C- or Undergraduate level FIN 30400 Minimum Grade of C- or Undergraduate level MGMT 31000 Minimum Grade of C- or Undergraduate level FIN 31000 Minimum Grade of C-",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nAccounting\nActuarial Science\nActuarial Science Honors\nBus Analytics & Info Mgmt\nEconomics Honors\nEconomics\nFinance\nGeneral Management\nHospitality & Tourism Mgmt\nIntegrated Business & Engr\nManagement\nMarketing\nIM/Oper & Supply Chain Mgmt\nSupply Chain Info & Analytics\nSupply Chain & Operations Mgmt",
+      "rule_format": "base",
+      "title": "Financial Data Analysis And Modeling"
+    },
+    "FIN 41350": {
+      "checked_at": "2026-12-29T07:26:49+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": "Undergraduate level MGMT 30400 Minimum Grade of C- or Undergraduate level FIN 30400 Minimum Grade of C- or Undergraduate level MGMT 31000 Minimum Grade of C- or Undergraduate level FIN 31000 Minimum Grade of C- or Undergraduate level BUS F3010 Minimum Grade of C-",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nAccounting\nActuarial Science\nActuarial Science Honors\nBus Analytics & Info Mgmt\nEconomics Honors\nEconomics\nFinance\nGeneral Management\nHospitality & Tourism Mgmt\nIntegrated Business & Engr\nManagement\nMarketing\nIM/Oper & Supply Chain Mgmt\nSupply Chain Info & Analytics\nSupply Chain & Operations Mgmt\nStrategy & Organiz Mgmt",
+      "rule_format": "base",
+      "title": "Venture Capital And Entrepreneurial Finance"
+    },
+    "FIN 41500": {
+      "checked_at": "2026-12-29T07:26:55+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": "Undergraduate level MGMT 30400 Minimum Grade of C- or Undergraduate level FIN 30400 Minimum Grade of C- or Undergraduate level MGMT 31000 Minimum Grade of C- or Undergraduate level FIN 31000 Minimum Grade of C-",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nAccounting\nActuarial Science\nActuarial Science Honors\nBus Analytics & Info Mgmt\nEconomics Honors\nEconomics\nFinance\nGeneral Management\nHospitality & Tourism Mgmt\nIntegrated Business & Engr\nManagement\nMarketing\nIM/Oper & Supply Chain Mgmt\nSupply Chain Info & Analytics\nSupply Chain & Operations Mgmt\nStrategy & Organiz Mgmt",
+      "rule_format": "base",
+      "title": "International Financial Management"
+    },
+    "FIN 41601": {
+      "checked_at": "2026-12-29T07:26:58+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": "Undergraduate level MGMT 41300 Minimum Grade of C- or Undergraduate level FIN 41300 Minimum Grade of C-",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nAccounting\nActuarial Science\nActuarial Science Honors\nBus Analytics & Info Mgmt\nEconomics Honors\nEconomics\nFinance\nGeneral Management\nIntegrated Business & Engr\nManagement\nMarketing\nIM/Oper & Supply Chain Mgmt\nSupply Chain Info & Analytics\nSupply Chain & Operations Mgmt\nStrategy & Organiz Mgmt",
+      "rule_format": "base",
+      "title": "Corporate Mergers And Acquisitions"
+    },
+    "FIN 41650": {
+      "checked_at": "2026-12-29T07:27:00+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": "Undergraduate level MGMT 30400 Minimum Grade of C- or Undergraduate level FIN 30400 Minimum Grade of C- or Undergraduate level MGMT 31000 Minimum Grade of C- or Undergraduate level FIN 31000 Minimum Grade of C- or Undergraduate level BUS F3010 Minimum Grade of C-",
+      "restrictions_text": "Must be enrolled in one of the following Programs:\nAccounting-BS\nEconomics-BS\nIntegrated Business Engr-BS\nManagement-BS\nManagement-BSIM",
+      "rule_format": "base",
+      "title": "Financial Engineering"
+    },
+    "HIST 10300": {
+      "checked_at": "2026-12-29T07:27:16+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202110",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "Introduction To The Medieval World"
+    },
+    "HIST 10400": {
+      "checked_at": "2026-12-29T07:27:18+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202620",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "Introduction To The Modern World"
+    },
+    "HIST 15100": {
+      "checked_at": "2026-12-29T07:27:24+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "American History To 1877"
+    },
+    "HIST 15200": {
+      "checked_at": "2026-12-29T07:27:27+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "United States Since 1877"
+    },
+    "IE 33500": {
+      "checked_at": "2026-12-29T07:27:31+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202310",
+      "prerequisites_text": "( Undergraduate level MA 26500 Minimum Grade of D- or Undergraduate level MA 35100 Minimum Grade of D- or Undergraduate level MA 26200 Minimum Grade of D- or Undergraduate level MATH 26200 Minimum Grade of D- )",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Operations Research - Optimization"
+    },
+    "IE 33600": {
+      "checked_at": "2026-12-29T07:27:34+00:00",
+      "concurrent_from": "Fall 2026",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202310",
+      "prerequisites_text": "Undergraduate level IE 23000 Minimum Grade of D- and ( (Undergraduate level MA 26500 Minimum Grade of D- and Undergraduate level MA 36600 Minimum Grade of D- [may be taken concurrently]) or (Undergraduate level MA 26500 Minimum Grade of D- and Undergraduate level MA 26600 Minimum Grade of D- [may be taken concurrently]) or (Undergraduate level MA 35100 Minimum Grade of D- and Undergraduate level MA 36600 Minimum Grade of D- [may be taken concurrently]) or (Undergraduate level MA 35100 Minimum Grade of D- and Undergraduate level MA 26600 Minimum Grade of D- [may be taken concurrently]) or (Undergraduate level MA 26200 Minimum Grade of D- and Undergraduate level MA 30300 Minimum Grade of D- [may be taken concurrently]) or (Undergraduate level MA 26200 Minimum Grade of D- and Undergraduate level MA 35100 Minimum Grade of D- [may be taken concurrently]) )",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Operations Research - Stochastic Models"
+    },
+    "IE 53000": {
+      "checked_at": "2026-12-29T07:27:39+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202310",
+      "prerequisites_text": "( Student Attribute: GR May not be taken concurrently. ) or ( Course or Test: IE 33000 Minimum Grade of D- May not be taken concurrently. ) or ( Course or Test: STAT 51100 Minimum Grade of D- May not be taken concurrently. ) or ( Course or Test: STAT 35000 Minimum Grade of D- May not be taken concurrently. )",
+      "restrictions_text": "Cannot be enrolled in one of the following Classes:\nFreshman: 0 - 14 hours\nFreshman: 15 - 29 hours\nSophomore: 30 - 44 hours\nSophomore: 45 - 59 hours",
+      "rule_format": "area",
+      "title": "Quality Control"
+    },
+    "MA 16100": {
+      "checked_at": "2026-12-29T07:21:54+00:00",
+      "credits": {
+        "max": 5.0,
+        "min": 5.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "[Placement: ALEKS Math Assessment 085] or [Placement: SATR Math 670] or [Placement: SAT Mathematics 650] or [Placement: ACT Math 29] or Undergraduate level MA 15800 Minimum Grade of B- or Undergraduate level MA 15900 Minimum Grade of B-",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Plane Analytic Geometry And Calculus I"
+    },
+    "MA 16200": {
+      "checked_at": "2026-12-29T07:21:57+00:00",
+      "credits": {
+        "max": 5.0,
+        "min": 5.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "Undergraduate level MA 16100 Minimum Grade of C- or Undergraduate level MA 16300 Minimum Grade of C- or Undergraduate level MA 16500 Minimum Grade of C- or Undergraduate level MA 16700 Minimum Grade of C- or ( Undergraduate level MA 22100 Minimum Grade of C- and ( Undergraduate level MA 22200 Minimum Grade of C- or Undergraduate level MA 16021 Minimum Grade of C- ) ) or ( Undergraduate level MA 22300 Minimum Grade of C- and Undergraduate level MA 22400 Minimum Grade of C- ) or ( ( Undergraduate level MA 23100 Minimum Grade of C- or Undergraduate level MA 16010 Minimum Grade of C- ) and ( Undergraduate level MA 23200 Minimum Grade of C- or Undergraduate level MA 16020 Minimum Grade of C- ) )",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Plane Analytic Geometry And Calculus II"
+    },
+    "MA 16500": {
+      "checked_at": "2026-12-29T07:22:01+00:00",
+      "credits": {
+        "max": 4.0,
+        "min": 4.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "[Placement: ALEKS Math Assessment 085] or [Placement: SATR Math 670] or [Placement: SAT Mathematics 650] or [Placement: ACT Math 29] or Undergraduate level MA 15800 Minimum Grade of B- or Undergraduate level MA 15900 Minimum Grade of B-",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Analytic Geometry And Calculus I"
+    },
+    "MA 16600": {
+      "checked_at": "2026-12-29T07:22:03+00:00",
+      "credits": {
+        "max": 4.0,
+        "min": 4.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "Undergraduate level MA 16100 Minimum Grade of C- or Undergraduate level MA 16300 Minimum Grade of C- or Undergraduate level MA 16500 Minimum Grade of C- or Undergraduate level MATH 16500 Minimum Grade of C- or Undergraduate level MA 16700 Minimum Grade of C- or ( Undergraduate level MA 22100 Minimum Grade of C- and ( Undergraduate level MA 22200 Minimum Grade of C- or Undergraduate level MA 16021 Minimum Grade of C- ) ) or ( Undergraduate level MA 22300 Minimum Grade of C- and Undergraduate level MA 22400 Minimum Grade of C- ) or ( ( Undergraduate level MA 23100 Minimum Grade of C- or Undergraduate level MA 16010 Minimum Grade of C- ) and ( Undergraduate level MA 23200 Minimum Grade of C- or Undergraduate level MA 16020 Minimum Grade of C- ) )",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Analytic Geometry And Calculus II"
+    },
+    "MA 26100": {
+      "checked_at": "2026-12-29T07:22:06+00:00",
+      "credits": {
+        "max": 4.0,
+        "min": 4.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "Undergraduate level MA 16200 Minimum Grade of C- or Undergraduate level MA 16600 Minimum Grade of C- or Undergraduate level MA 17300 Minimum Grade of C- or Undergraduate level MA 18100 Minimum Grade of C- or Undergraduate level MATH 16400 Minimum Grade of C- or Undergraduate level MA 17100 Minimum Grade of C- or Undergraduate level MA 16400 Minimum Grade of C- or Undergraduate level MATH M2160 Minimum Grade of C- or Undergraduate level MA 16900 Minimum Grade of C- or Undergraduate level MATH 16600 Minimum Grade of C-",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Multivariate Calculus"
+    },
+    "MA 26500": {
+      "checked_at": "2026-12-29T07:22:10+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202520",
+      "prerequisites_text": "Undergraduate level MA 16200 Minimum Grade of C- or Undergraduate level MA 16600 Minimum Grade of C- or Undergraduate level MATH 16400 Minimum Grade of C- or Undergraduate level MA 16400 Minimum Grade of C- or Undergraduate level MATH M2160 Minimum Grade of C- or Undergraduate level MA 16900 Minimum Grade of C- or Undergraduate level MATH 16600 Minimum Grade of C-",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Linear Algebra"
+    },
+    "MA 26600": {
+      "checked_at": "2026-12-29T07:22:14+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202720",
+      "prerequisites_text": "Undergraduate level MA 26100 Minimum Grade of C- or Undergraduate level MA 17400 Minimum Grade of C- or Undergraduate level MA 18200 Minimum Grade of C- or Undergraduate level MA 27100 Minimum Grade of C- or Undergraduate level MA 27101 Minimum Grade of C- or Undergraduate level MATH 26100 Minimum Grade of C- or Undergraduate level MA 26300 Minimum Grade of C- or Undergraduate level MA 17200 Minimum Grade of C-",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Ordinary Differential Equations"
+    },
+    "MA 34100": {
+      "checked_at": "2026-12-29T07:22:20+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202620",
+      "prerequisites_text": "Undergraduate level MA 17400 Minimum Grade of C- or Undergraduate level MA 17200 Minimum Grade of C- or Undergraduate level MA 18200 Minimum Grade of C- or Undergraduate level MA 26100 Minimum Grade of C- or Undergraduate level MATH 26100 Minimum Grade of C- or Undergraduate level MA 26300 Minimum Grade of C- or Undergraduate level MA 27100 Minimum Grade of C- or Undergraduate level MA 27101 Minimum Grade of C-",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Foundations Of Analysis"
+    },
+    "MA 34900": {
+      "checked_at": "2026-12-29T07:22:22+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202310",
+      "prerequisites_text": "( Undergraduate level MA 26100 Minimum Grade of C- or Undergraduate level MA 27101 Minimum Grade of C- ) and ( Undergraduate level MA 26500 Minimum Grade of C- or Undergraduate level MA 35100 Minimum Grade of C- )",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Signals And Systems For Mathematicians"
+    },
+    "MA 35100": {
+      "checked_at": "2026-12-29T07:22:27+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202530",
+      "prerequisites_text": "Undergraduate level MA 17400 Minimum Grade of C- or Undergraduate level MA 17200 Minimum Grade of C- or Undergraduate level MA 18200 Minimum Grade of C- or Undergraduate level MA 26100 Minimum Grade of C- or Undergraduate level MATH 26100 Minimum Grade of C- or Undergraduate level MA 27100 Minimum Grade of C- or Undergraduate level MA 27101 Minimum Grade of C- or Undergraduate level MA 26300 Minimum Grade of C-",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Elementary Linear Algebra"
+    },
+    "MA 35301": {
+      "checked_at": "2026-12-29T07:22:30+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202610",
+      "prerequisites_text": "Undergraduate level MA 26100 Minimum Grade of A or Undergraduate level MA 26500 Minimum Grade of B- or Undergraduate level MA 27101 Minimum Grade of A- or Undergraduate level MA 35100 Minimum Grade of C-",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Linear Algebra II"
+    },
+    "MA 36200": {
+      "checked_at": "2026-12-29T07:22:32+00:00",
+      "concurrent_from": "Fall 2026",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202720",
+      "prerequisites_text": "(Undergraduate level MA 26100 Minimum Grade of C- or Undergraduate level MATH 26100 Minimum Grade of C- or Undergraduate level MA 17200 Minimum Grade of C- or Undergraduate level MA 26300 Minimum Grade of C- or Undergraduate level MA 17400 Minimum Grade of C- or Undergraduate level MA 18200 Minimum Grade of C- or Undergraduate level MA 27100 Minimum Grade of C- or Undergraduate level MA 27101 Minimum Grade of C-) and (Undergraduate level MA 35100 Minimum Grade of C- [may be taken concurrently] or Undergraduate level MA 26500 Minimum Grade of C- [may be taken concurrently] or Undergraduate level MA 26200 Minimum Grade of C- or Undergraduate level MATH 26200 Minimum Grade of C-)",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Topics In Vector Calculus"
+    },
+    "MA 36600": {
+      "checked_at": "2026-12-29T07:22:35+00:00",
+      "concurrent_from": "Fall 2026",
+      "credits": {
+        "max": 4.0,
+        "min": 4.0
+      },
+      "effective_term": "202630",
+      "prerequisites_text": "Undergraduate level MA 35100 Minimum Grade of C- [may be taken concurrently] or Undergraduate level MA 35301 Minimum Grade of C- [may be taken concurrently] or Undergraduate level MA 26500 Minimum Grade of C- [may be taken concurrently]",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Ordinary Differential Equations"
+    },
+    "MA 37400": {
+      "checked_at": "2026-12-29T07:22:39+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202310",
+      "prerequisites_text": "Undergraduate level CS 38003 Minimum Grade of C- and ( Undergraduate level MA 26500 Minimum Grade of C- or Undergraduate level MA 35100 Minimum Grade of C- )",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Mathematical Foundations For Machine Learning"
+    },
+    "MA 37500": {
+      "checked_at": "2026-12-29T07:22:42+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202720",
+      "prerequisites_text": "Undergraduate level MA 17400 Minimum Grade of C- or Undergraduate level MA 18200 Minimum Grade of C- or Undergraduate level MA 26100 Minimum Grade of C- or Undergraduate level MATH 26100 Minimum Grade of C- or Undergraduate level MA 26300 Minimum Grade of C- or Undergraduate level MA 27100 Minimum Grade of C- or Undergraduate level MA 27101 Minimum Grade of C-",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Introduction To Discrete Mathematics"
+    },
+    "MA 38500": {
+      "checked_at": "2026-12-29T07:22:51+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202720",
+      "prerequisites_text": "Undergraduate level MA 17400 Minimum Grade of C- or Undergraduate level MA 17200 Minimum Grade of C- or Undergraduate level MA 18200 Minimum Grade of C- or Undergraduate level MA 26100 Minimum Grade of C- or Undergraduate level MA 26300 Minimum Grade of C- or Undergraduate level MA 27100 Minimum Grade of C- or Undergraduate level MA 27101 Minimum Grade of C-",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Introduction To Logic"
+    },
+    "MA 41600": {
+      "checked_at": "2026-12-29T07:22:54+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202720",
+      "prerequisites_text": "( Undergraduate level MA 26100 Minimum Grade of C- or Undergraduate level MA 17200 Minimum Grade of C- or Undergraduate level MA 26300 Minimum Grade of C- ) or ( Undergraduate level MA 17400 Minimum Grade of C- or Undergraduate level MATH 26100 Minimum Grade of C- ) or Undergraduate level MA 18200 Minimum Grade of C- or Undergraduate level MA 27100 Minimum Grade of C- or Undergraduate level MA 27101 Minimum Grade of C-",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Probability"
+    },
+    "MA 42100": {
+      "checked_at": "2026-12-29T07:22:56+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202720",
+      "prerequisites_text": "Undergraduate level MA 35100 Minimum Grade of B- or Undergraduate level MA 26500 Minimum Grade of B-",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Linear Programming And Optimization Techniques"
+    },
+    "MA 42500": {
+      "checked_at": "2026-12-29T07:22:59+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202610",
+      "prerequisites_text": "Undergraduate level MA 35100 Minimum Grade of C- or Undergraduate level MA 35301 Minimum Grade of C- or Undergraduate level MA 26200 Minimum Grade of C- or Undergraduate level MA 26500 Minimum Grade of C- or Undergraduate level MA 30300 Minimum Grade of C-",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Elements Of Complex Analysis"
+    },
+    "MA 42800": {
+      "checked_at": "2026-12-29T07:23:02+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202610",
+      "prerequisites_text": "( Undergraduate level MA 34100 Minimum Grade of B- or Undergraduate level MA 44000 Minimum Grade of B- ) and ( Undergraduate level MA 26500 Minimum Grade of C- or Undergraduate level MA 35100 Minimum Grade of C- or Undergraduate level MA 35301 Minimum Grade of C- )",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Introduction To Fourier Analysis"
+    },
+    "MA 43200": {
+      "checked_at": "2026-12-29T07:23:09+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202310",
+      "prerequisites_text": "( Undergraduate level MA 26500 Minimum Grade of C- or Undergraduate level MA 35100 Minimum Grade of C- ) and ( Undergraduate level MA 41600 Minimum Grade of C- or Undergraduate level STAT 41600 Minimum Grade of C- )",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Elementary Stochastic Processes"
+    },
+    "MA 44000": {
+      "checked_at": "2026-12-29T07:23:13+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202520",
+      "prerequisites_text": "Undergraduate level MA 35301 Minimum Grade of B-",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Honors Real Analysis I"
+    },
+    "MA 44200": {
+      "checked_at": "2026-12-29T07:23:15+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202610",
+      "prerequisites_text": "Undergraduate level MA 44000 Minimum Grade of B-",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Honors Real Analysis II"
+    },
+    "MA 45000": {
+      "checked_at": "2026-12-29T07:23:18+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202720",
+      "prerequisites_text": "Undergraduate level MA 35301 Minimum Grade of B-",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Algebra Honors"
+    },
+    "MA 45300": {
+      "checked_at": "2026-12-29T07:23:21+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202720",
+      "prerequisites_text": "Undergraduate level MA 26500 Minimum Grade of C- or Undergraduate level MA 35100 Minimum Grade of C- or Undergraduate level MA 35200 Minimum Grade of C-",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Elements Of Algebra I"
+    },
+    "MA 45401": {
+      "checked_at": "2026-12-29T07:23:23+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202420",
+      "prerequisites_text": "Undergraduate level MA 45000 Minimum Grade of B- or Undergraduate level MA 45300 Minimum Grade of B-",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Galois Theory Honors"
+    },
+    "MA 49500": {
+      "checked_at": "2026-12-29T07:23:26+00:00",
+      "credits": {
+        "max": 5.0,
+        "min": 1.0
+      },
+      "effective_term": "202330",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "Advanced Topics In Mathematics For Undergraduates"
+    },
+    "MA 51100": {
+      "checked_at": "2026-12-29T07:23:29+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": null,
+      "restrictions_text": "Must be enrolled in one of the following Levels:\nGraduate",
+      "rule_format": "none",
+      "title": "Linear Algebra With Applications"
+    },
+    "PHYS 17200": {
+      "checked_at": "2026-12-29T07:27:48+00:00",
+      "concurrent_from": "Fall 2026",
+      "credits": {
+        "max": 4.0,
+        "min": 4.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "( (Undergraduate level MA 16100 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MA 16300 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MA 16700 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MATH 16300 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MA 16500 Minimum Grade of D- [may be taken concurrently]) or ( (Undergraduate level MA 23100 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MA 22100 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MA 16010 Minimum Grade of D- or Undergraduate level MATH 23100 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MA 22300 Minimum Grade of D- [may be taken concurrently]) and (Undergraduate level MA 23200 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MA 22200 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MA 16020 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MATH 23200 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MA 22400 Minimum Grade of D- [may be taken concurrently]) ) or Undergraduate level MATH 16500 Minimum Grade of D- [may be taken concurrently] or [Placement: ALEKS Math Assessment 085]) or [Placement: SAT Mathematics 650] or [Placement: ACT Math 29] or [Placement: SATR Math 670]",
+      "restrictions_text": "Cannot be enrolled in one of the following Programs:\nPhysics-BS",
+      "rule_format": "base",
+      "title": "Modern Mechanics"
+    },
+    "PHYS 22000": {
+      "checked_at": "2026-12-29T07:27:50+00:00",
+      "credits": {
+        "max": 4.0,
+        "min": 4.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "General Physics"
+    },
+    "PHYS 24100": {
+      "checked_at": "2026-12-29T07:27:53+00:00",
+      "concurrent_from": "Fall 2026",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "(Undergraduate level PHYS 15200 Minimum Grade of D- or Undergraduate level PHYS 17200 Minimum Grade of D- or (Undergraduate level PHYS 16200 Minimum Grade of D- and Undergraduate level PHYS 16300 Minimum Grade of D-) or (Undergraduate level ENGR 16100 Minimum Grade of D- and Undergraduate level ENGR 16200 Minimum Grade of D-) ) and (Undergraduate level MA 16200 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MA 17100 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MA 17300 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MA 16900 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MA 16600 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MATH 16400 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MATH M2160 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MA 18100 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MA 16400 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MATH 16600 Minimum Grade of D- [may be taken concurrently])",
+      "restrictions_text": "Cannot be enrolled in one of the following Programs:\nPhysics-BS",
+      "rule_format": "base",
+      "title": "Electricity And Optics"
+    },
+    "PHYS 27200": {
+      "checked_at": "2026-12-29T07:27:56+00:00",
+      "concurrent_from": "Fall 2026",
+      "credits": {
+        "max": 4.0,
+        "min": 4.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "(Undergraduate level PHYS 17200 Minimum Grade of D- or Undergraduate level PHYS 15200 Minimum Grade of D- or (Undergraduate level ENGR 16100 Minimum Grade of D- and Undergraduate level ENGR 16200 Minimum Grade of D-) or (Undergraduate level PHYS 16200 Minimum Grade of D- and Undergraduate level PHYS 16300 Minimum Grade of D-) ) and (Undergraduate level MA 16200 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MA 17100 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MA 17300 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MA 16900 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MA 16600 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MATH 16400 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MATH M2160 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MA 18100 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MA 16400 Minimum Grade of D- [may be taken concurrently] or Undergraduate level MATH 16600 Minimum Grade of D- [may be taken concurrently])",
+      "restrictions_text": "Cannot be enrolled in one of the following Programs:\nPhysics-BS",
+      "rule_format": "base",
+      "title": "Electric And Magnetic Interactions"
+    },
+    "POL 10100": {
+      "checked_at": "2026-12-29T07:28:06+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202710",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "American Government And Politics"
+    },
+    "PSY 12000": {
+      "checked_at": "2026-12-29T07:28:27+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202630",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "Elementary Psychology"
+    },
+    "STAT 24200": {
+      "checked_at": "2026-12-29T07:23:43+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202620",
+      "prerequisites_text": "Undergraduate level CS 18000 Minimum Grade of C and Undergraduate level CS 18200 Minimum Grade of C and Undergraduate level CS 38003 Minimum Grade of C and ( Undergraduate level STAT 35500 Minimum Grade of C or Undergraduate level STAT 35000 Minimum Grade of C )",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nData Science First Year\nData Science",
+      "rule_format": "base",
+      "title": "Introduction To Data Science"
+    },
+    "STAT 30100": {
+      "checked_at": "2026-12-29T07:23:46+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": null,
+      "restrictions_text": null,
+      "rule_format": "none",
+      "title": "Elementary Statistical Methods"
+    },
+    "STAT 35000": {
+      "checked_at": "2026-12-29T07:23:49+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": "Undergraduate level MA 16200 Minimum Grade of C- or Undergraduate level MATH 16600 Minimum Grade of C- or Undergraduate level MA 16600 Minimum Grade of C- or Undergraduate level MA 17300 Minimum Grade of C- or Undergraduate level MA 18100 Minimum Grade of C- or Undergraduate level MATH 16400 Minimum Grade of C- or Undergraduate level MA 16400 Minimum Grade of C- or Undergraduate level MATH M2160 Minimum Grade of C- or Undergraduate level MA 16900 Minimum Grade of C- or Undergraduate level MA 22200 Minimum Grade of C- or Undergraduate level MA 16021 Minimum Grade of C- or Undergraduate level MA 16020 Minimum Grade of C-",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Introduction To Statistics"
+    },
+    "STAT 35500": {
+      "checked_at": "2026-12-29T07:23:53+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202610",
+      "prerequisites_text": "Undergraduate level MA 16200 Minimum Grade of C- or Undergraduate level MATH 16600 Minimum Grade of C- or Undergraduate level MA 16600 Minimum Grade of C- or Undergraduate level MA 17300 Minimum Grade of C- or Undergraduate level MA 18100 Minimum Grade of C- or Undergraduate level MATH 16400 Minimum Grade of C- or Undergraduate level MA 16400 Minimum Grade of C- or Undergraduate level MATH M2160 Minimum Grade of C- or Undergraduate level MA 16900 Minimum Grade of C- or Undergraduate level MA 22200 Minimum Grade of C- or Undergraduate level MA 16021 Minimum Grade of C- or Undergraduate level MA 16020 Minimum Grade of C-",
+      "restrictions_text": "Must be enrolled in one of the following Majors:\nData Science\nData Science First Year\nData Science",
+      "rule_format": "base",
+      "title": "Statistics For Data Science"
+    },
+    "STAT 41600": {
+      "checked_at": "2026-12-29T07:23:55+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202720",
+      "prerequisites_text": "Undergraduate level MA 26100 Minimum Grade of C- or Undergraduate level MA 26300 Minimum Grade of C- or Undergraduate level MA 17400 Minimum Grade of C- or Undergraduate level MATH 26100 Minimum Grade of C- or Undergraduate level MA 18200 Minimum Grade of C- or Undergraduate level MA 27100 Minimum Grade of C- or Undergraduate level MA 27101 Minimum Grade of C-",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Probability"
+    },
+    "STAT 41700": {
+      "checked_at": "2026-12-29T07:23:58+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202530",
+      "prerequisites_text": "( Undergraduate level STAT 35000 Minimum Grade of C- or Undergraduate level STAT 35500 Minimum Grade of C- or Undergraduate level STAT 51100 Minimum Grade of C- ) and ( Undergraduate level MA 41600 Minimum Grade of C- or Undergraduate level STAT 41600 Minimum Grade of C- or Undergraduate level STAT 51600 Minimum Grade of C- )",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Statistical Theory"
+    },
+    "STAT 42000": {
+      "checked_at": "2026-12-29T07:24:01+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202530",
+      "prerequisites_text": "( Undergraduate level STAT 35000 Minimum Grade of C- or Undergraduate level STAT 35500 Minimum Grade of C- or Undergraduate level STAT 51100 Minimum Grade of C- ) and ( Undergraduate level MA 41600 Minimum Grade of C- or Undergraduate level STAT 41600 Minimum Grade of C- or Undergraduate level STAT 51600 Minimum Grade of C- )",
+      "restrictions_text": null,
+      "rule_format": "base",
+      "title": "Introduction To Time Series"
+    },
+    "STAT 51200": {
+      "checked_at": "2026-12-29T07:24:04+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202720",
+      "prerequisites_text": "( Student Attribute: GR May not be taken concurrently. ) or ( Course or Test: STAT 50300 Minimum Grade of C- May not be taken concurrently. ) or ( Course or Test: STAT 51100 Minimum Grade of C- May not be taken concurrently. ) or ( Course or Test: STAT 51700 Minimum Grade of C- May not be taken concurrently. ) or ( Course or Test: STAT 35000 Minimum Grade of C- May not be taken concurrently. ) or ( Course or Test: STAT 41700 Minimum Grade of C- May not be taken concurrently. ) or ( Course or Test: MGMT 30500 Minimum Grade of B- May not be taken concurrently. ) or ( Course or Test: IE 23000 Minimum Grade of B- May not be taken concurrently. ) or ( Course or Test: IE 33000 Minimum Grade of B- May not be taken concurrently. ) or ( Course or Test: STAT 35500 Minimum Grade of C- May not be taken concurrently. ) or ( Course or Test: CS 35500 Minimum Grade of C- May not be taken concurrently. ) or ( Course or Test: STAT 30300 May not be taken concurrently. )",
+      "restrictions_text": "Cannot be enrolled in one of the following Classes:\nFreshman: 0 - 14 hours\nFreshman: 15 - 29 hours\nSophomore: 30 - 44 hours\nSophomore: 45 - 59 hours",
+      "rule_format": "area",
+      "title": "Applied Regression Analysis"
+    },
+    "STAT 51300": {
+      "checked_at": "2026-12-29T07:24:07+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202310",
+      "prerequisites_text": "( Student Attribute: GR May not be taken concurrently. ) or ( Course or Test: STAT 35000 Minimum Grade of C- May not be taken concurrently. ) or ( Course or Test: STAT 50300 Minimum Grade of C- May not be taken concurrently. ) or ( Course or Test: STAT 51100 Minimum Grade of C- May not be taken concurrently. ) or ( Course or Test: MGMT 30500 Minimum Grade of B- May not be taken concurrently. ) or ( Course or Test: IE 23000 Minimum Grade of B- May not be taken concurrently. ) or ( Course or Test: IE 33000 Minimum Grade of B- May not be taken concurrently. ) or ( Course or Test: STAT 35500 Minimum Grade of C- May not be taken concurrently. )",
+      "restrictions_text": "Cannot be enrolled in one of the following Classes:\nFreshman: 0 - 14 hours\nFreshman: 15 - 29 hours\nSophomore: 30 - 44 hours\nSophomore: 45 - 59 hours",
+      "rule_format": "area",
+      "title": "Statistical Quality Control"
+    },
+    "STAT 51400": {
+      "checked_at": "2026-12-29T07:24:10+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202720",
+      "prerequisites_text": "( Student Attribute: GR May not be taken concurrently. ) or ( Course or Test: STAT 51200 Minimum Grade of C- May not be taken concurrently. )",
+      "restrictions_text": "Cannot be enrolled in one of the following Classes:\nFreshman: 0 - 14 hours\nFreshman: 15 - 29 hours\nSophomore: 30 - 44 hours\nSophomore: 45 - 59 hours",
+      "rule_format": "area",
+      "title": "Design Of Experiments"
+    },
+    "STAT 51600": {
+      "checked_at": "2026-12-29T07:24:13+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202310",
+      "prerequisites_text": "( Student Attribute: GR May not be taken concurrently. ) or ( Course or Test: MA 26100 Minimum Grade of C- May be taken concurrently. ) or ( Course or Test: MA 27100 Minimum Grade of C- May be taken concurrently. ) or ( Course or Test: MA 26300 Minimum Grade of C- May be taken concurrently. ) or ( Course or Test: MA 17200 Minimum Grade of C- May be taken concurrently. ) or ( Course or Test: MA 17400 Minimum Grade of C- May be taken concurrently. ) or ( Course or Test: MA 18200 Minimum Grade of C- May be taken concurrently. )",
+      "restrictions_text": "Cannot be enrolled in one of the following Classes:\nFreshman: 0 - 14 hours\nFreshman: 15 - 29 hours\nSophomore: 30 - 44 hours\nSophomore: 45 - 59 hours",
+      "rule_format": "area",
+      "title": "Basic Probability And Applications"
+    },
+    "STAT 51700": {
+      "checked_at": "2026-12-29T07:24:16+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202720",
+      "prerequisites_text": "Undergraduate level MA 51900 Minimum Grade of C- or Undergraduate level STAT 51600 Minimum Grade of C- or Undergraduate level STAT 51900 Minimum Grade of C-",
+      "restrictions_text": "Cannot be enrolled in one of the following Classes:\nFreshman: 0 - 14 hours\nFreshman: 15 - 29 hours\nSophomore: 30 - 44 hours\nSophomore: 45 - 59 hours",
+      "rule_format": "base",
+      "title": "Statistical Inference"
+    },
+    "STAT 51900": {
+      "checked_at": "2026-12-29T07:24:19+00:00",
+      "credits": {
+        "max": 3.0,
+        "min": 3.0
+      },
+      "effective_term": "202510",
+      "prerequisites_text": null,
+      "restrictions_text": "Must be enrolled in one of the following Levels:\nGraduate",
+      "rule_format": "none",
+      "title": "Introduction To Probability"
+    },
+    "TDM 10100": {
+      "checked_at": "2026-12-29T07:28:36+00:00",
+      "credits": {
+        "max": 1.0,
+        "min": 1.0
+      },
+      "effective_term": "202610",
+      "prerequisites_text": null,
+      "restrictions_text": "Must be enrolled in one of the following Cohorts:\nData Mine Corporate Partners",
+      "rule_format": "none",
+      "title": "The Data Mine Seminar I"
+    },
+    "TDM 10200": {
+      "checked_at": "2026-12-29T07:28:40+00:00",
+      "credits": {
+        "max": 1.0,
+        "min": 1.0
+      },
+      "effective_term": "202320",
+      "prerequisites_text": null,
+      "restrictions_text": "Must be enrolled in one of the following Cohorts:\nData Mine Corporate Partners",
+      "rule_format": "none",
+      "title": "The Data Mine Seminar II"
+    },
+    "TDM 20100": {
+      "checked_at": "2026-12-29T07:28:42+00:00",
+      "credits": {
+        "max": 1.0,
+        "min": 1.0
+      },
+      "effective_term": "202610",
+      "prerequisites_text": null,
+      "restrictions_text": "Must be enrolled in one of the following Cohorts:\nData Mine Corporate Partners",
+      "rule_format": "none",
+      "title": "The Data Mine Seminar III"
+    },
+    "TDM 20200": {
+      "checked_at": "2026-12-29T07:28:46+00:00",
+      "credits": {
+        "max": 1.0,
+        "min": 1.0
+      },
+      "effective_term": "202320",
+      "prerequisites_text": null,
+      "restrictions_text": "Must be enrolled in one of the following Cohorts:\nData Mine Corporate Partners",
+      "rule_format": "none",
+      "title": "The Data Mine Seminar IV"
+    },
+    "TDM 30100": {
+      "checked_at": "2026-12-29T07:28:50+00:00",
+      "credits": {
+        "max": 1.0,
+        "min": 1.0
+      },
+      "effective_term": "202610",
+      "prerequisites_text": null,
+      "restrictions_text": "Must be enrolled in one of the following Cohorts:\nData Mine Corporate Partners",
+      "rule_format": "none",
+      "title": "The Data Mine Seminar V"
+    },
+    "TDM 30200": {
+      "checked_at": "2026-12-29T07:28:53+00:00",
+      "credits": {
+        "max": 1.0,
+        "min": 1.0
+      },
+      "effective_term": "202320",
+      "prerequisites_text": null,
+      "restrictions_text": "Must be enrolled in one of the following Cohorts:\nData Mine Corporate Partners",
+      "rule_format": "none",
+      "title": "The Data Mine Seminar VI"
+    },
+    "TDM 40100": {
+      "checked_at": "2026-12-29T07:28:57+00:00",
+      "credits": {
+        "max": 1.0,
+        "min": 1.0
+      },
+      "effective_term": "202610",
+      "prerequisites_text": null,
+      "restrictions_text": "Must be enrolled in one of the following Cohorts:\nData Mine Corporate Partners",
+      "rule_format": "none",
+      "title": "The Data Mine Seminar VII"
+    },
+    "TDM 40200": {
+      "checked_at": "2026-12-29T07:29:00+00:00",
+      "credits": {
+        "max": 1.0,
+        "min": 1.0
+      },
+      "effective_term": "202320",
+      "prerequisites_text": null,
+      "restrictions_text": "Must be enrolled in one of the following Cohorts:\nData Mine Corporate Partners",
+      "rule_format": "none",
+      "title": "The Data Mine Seminar VIII"
+    }
+  },
+  "term": "202720",
+  "term_label": "Spring 2027"
+}

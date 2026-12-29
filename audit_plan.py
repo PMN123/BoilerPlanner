@@ -12,6 +12,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from catalog_data import ARCHIVE, load_catalog, read_catalog
+
 try:
     import yaml
 except ImportError:  # pragma: no cover - user environment guard
@@ -504,7 +506,7 @@ def catalog_status(catalog: dict[str, Any], planned: list[CourseInstance]) -> di
 
 
 def starts_prereq_factor(token: dict[str, Any] | None) -> bool:
-    return bool(token and token["type"] in {"COURSE", "ATTR", "LPAREN"})
+    return bool(token and token["type"] in {"COURSE", "ATTR", "TEST", "LPAREN"})
 
 
 def clean_prerequisite_text(text: str, current_code: str) -> str:
@@ -568,7 +570,7 @@ def tokenize_prerequisite_text(text: str, current_code: str) -> tuple[list[dict[
         return [], []
 
     token_re = re.compile(
-        r"ATTR_GR|[()]|\bAND\b|\bOR\b|\b[A-Z]{2,5}\s+[A-Z]?[0-9]{3,5}\b",
+        r"\[Placement: [^\]]+\]|ATTR_GR|[()]|\bAND\b|\bOR\b|\b[A-Z]{2,6}\s+(?:[A-Z]?[0-9]{3,5}|[0-9]X[A-Z]{3})\b",
         flags=re.IGNORECASE,
     )
     matches = list(token_re.finditer(cleaned))
@@ -586,6 +588,8 @@ def tokenize_prerequisite_text(text: str, current_code: str) -> tuple[list[dict[
             tokens.append({"type": "AND"})
         elif upper == "OR":
             tokens.append({"type": "OR"})
+        elif upper.startswith("[PLACEMENT: "):
+            tokens.append({"type": "TEST", "value": raw[12:-1]})
         elif upper == "ATTR_GR":
             tokens.append({"type": "ATTR", "value": "GR"})
         else:
@@ -598,7 +602,7 @@ def tokenize_prerequisite_text(text: str, current_code: str) -> tuple[list[dict[
             tokens.append({"type": "COURSE", "value": code, "concurrent_allowed": concurrent_allowed})
 
     leftover = token_re.sub(" ", cleaned)
-    leftover = re.sub(r"\bmay be taken concurrently\b", " ", leftover, flags=re.IGNORECASE)
+    leftover = re.sub(r"\bmay be taken concurrently\b\.?", " ", leftover, flags=re.IGNORECASE)
     leftover = re.sub(r"\[[^\]]+\]", " ", leftover)
     ignored = [part for part in re.split(r"\s+", leftover.strip()) if part and part not in {"-", ":"}]
     if ignored:
@@ -642,6 +646,9 @@ def parse_prerequisite_tokens(tokens: list[dict[str, Any]], and_precedence: bool
                 "code": token["value"],
                 "concurrent_allowed": bool(token.get("concurrent_allowed")),
             }
+        if token["type"] == "TEST":
+            consume()
+            return {"type": "TEST", "test": token["value"]}
         if token["type"] == "ATTR":
             consume()
             return {"type": "ATTR", "attribute": token["value"]}
@@ -724,6 +731,8 @@ def atom_label(atom: dict[str, Any]) -> str:
     if atom["type"] == "COURSE":
         suffix = " (concurrent allowed)" if atom.get("concurrent_allowed") else ""
         return f"{atom['code']}{suffix}"
+    if atom["type"] == "TEST":
+        return f"Placement: {atom['test']}"
     if atom["type"] == "ATTR":
         return f"student attribute {atom['attribute']}"
     return str(atom)
@@ -732,7 +741,7 @@ def atom_label(atom: dict[str, Any]) -> str:
 def prerequisite_expression_to_string(expr: dict[str, Any] | None) -> str:
     if expr is None:
         return ""
-    if expr["type"] in {"COURSE", "ATTR"}:
+    if expr["type"] in {"COURSE", "ATTR", "TEST"}:
         return atom_label(expr)
     op = f" {expr['type']} "
     parts = []
@@ -747,7 +756,7 @@ def prerequisite_expression_to_string(expr: dict[str, Any] | None) -> str:
 def prerequisite_alternatives(expr: dict[str, Any] | None, limit: int = 500) -> list[list[dict[str, Any]]]:
     if expr is None:
         return []
-    if expr["type"] in {"COURSE", "ATTR"}:
+    if expr["type"] in {"COURSE", "ATTR", "TEST"}:
         return [[expr]]
     if expr["type"] == "OR":
         alternatives: list[list[dict[str, Any]]] = []
@@ -768,7 +777,7 @@ def prerequisite_alternatives(expr: dict[str, Any] | None, limit: int = 500) -> 
                     merged: list[dict[str, Any]] = []
                     seen = set()
                     for atom in base + child_alt:
-                        key = (atom.get("type"), atom.get("code"), atom.get("attribute"), atom.get("concurrent_allowed"))
+                        key = (atom.get("type"), atom.get("code"), atom.get("attribute"), atom.get("test"), atom.get("concurrent_allowed"))
                         if key not in seen:
                             seen.add(key)
                             merged.append(atom)
@@ -813,7 +822,7 @@ def evaluate_prerequisite_expression(
 
     best_missing: list[dict[str, Any]] | None = None
     best_satisfied: list[dict[str, Any]] = []
-    best_score: tuple[int, int, int] | None = None
+    best_score: tuple[bool, int, int, int] | None = None
     for alternative in alternatives:
         missing = [
             atom
@@ -824,12 +833,16 @@ def evaluate_prerequisite_expression(
             return {
                 "satisfied": True,
                 "satisfied_by": [atom_label(atom) for atom in alternative],
+                "satisfied_courses": [atom["code"] for atom in alternative if atom["type"] == "COURSE"],
                 "missing_best_alternative": [],
                 "alternatives_checked": len(alternatives),
             }
         attr_missing_count = sum(1 for atom in missing if atom["type"] == "ATTR")
         satisfied_count = len(alternative) - len(missing)
-        score = (len(missing), attr_missing_count, -satisfied_count)
+        # Prefer a route needing only an unverified placement test over
+        # missing coursework, regardless of which row Purdue displays first.
+        needs_coursework = any(atom["type"] != "TEST" for atom in missing)
+        score = (needs_coursework, len(missing), attr_missing_count, -satisfied_count)
         if best_score is None or score < best_score:
             best_score = score
             best_missing = missing
@@ -914,20 +927,48 @@ def audit_prerequisites(
                 continue
 
             tokens, tokenize_warnings = tokenize_prerequisite_text(prereq_text, course.code)
-            expr, parse_warnings = parse_prerequisite_tokens(tokens, and_precedence="Rule:" in prereq_text)
-            evaluation = evaluate_prerequisite_expression(
-                expr, expand(completed_before_term), expand(same_term_codes), student_attributes
+            expr, parse_warnings = parse_prerequisite_tokens(
+                tokens, and_precedence=record.get("rule_format") == "groups" or "Rule:" in prereq_text
             )
+            # Degree substitutions are not registration rules. For example, the
+            # current STAT 51600 table lists MA 26100 but no longer MA 27101.
+            if record.get("source_kind") == "banner":
+                before, same = completed_before_term, same_term_codes
+            else:
+                before, same = expand(completed_before_term), expand(same_term_codes)
+            evaluation = evaluate_prerequisite_expression(expr, before, same, student_attributes)
+            status = "ok" if evaluation["satisfied"] else "unsatisfied"
+            if not expr or (record.get("source_kind") == "banner" and (parse_warnings or tokenize_warnings)):
+                status = "unparsed"
+                evaluation["satisfied"] = False
+                parse_warnings.append("Could not interpret the full prerequisite rule.")
+            elif record.get("rule_format") == "base" and " and " in prereq_text and " or " in prereq_text:
+                # Some rows mix ungrouped AND and OR. Avoid asserting a pass
+                # or a specific missing course when precedence changes the answer.
+                other, _ = parse_prerequisite_tokens(tokens, and_precedence=True)
+                if other != expr and evaluate_prerequisite_expression(
+                    other, before, same, student_attributes
+                )["satisfied"] != evaluation["satisfied"]:
+                    status = "ambiguous"
+                    evaluation.update(satisfied=False, satisfied_by=[], missing_best_alternative=[])
+                    parse_warnings.append("The table mixes AND and OR without explicit grouping. Confirm with Purdue.")
+            if status == "ok" and record.get("concurrent_from"):
+                prior_only = evaluate_prerequisite_expression(expr, before, set(), student_attributes)
+                if prior_only["satisfied"]:
+                    evaluation = prior_only
+                else:
+                    status = "timing_assumed"
             checks.append(
                 {
                     "term": term,
                     "code": course.code,
                     "title": record.get("title") or course.title,
-                    "status": "ok" if evaluation["satisfied"] else "unsatisfied",
+                    "status": status,
                     "ok": bool(evaluation["satisfied"]),
                     "satisfied": bool(evaluation["satisfied"]),
-                    "expression": prerequisite_expression_to_string(expr),
+                    "expression": "" if status == "ambiguous" else prerequisite_expression_to_string(expr),
                     "satisfied_by": evaluation["satisfied_by"],
+                    "satisfied_courses": evaluation.get("satisfied_courses", []) if evaluation["satisfied"] else [],
                     "missing_best_alternative": evaluation["missing_best_alternative"],
                     "alternatives_checked": evaluation["alternatives_checked"],
                     "warnings": tokenize_warnings + parse_warnings,
@@ -961,6 +1002,9 @@ def restriction_profile(plan: dict[str, Any]) -> dict[str, set[str]]:
         "major": majors,
         "field": fields,
         "minor": minors,
+        "cohort": {normalize_restriction_value(v) for v in profile.get("cohorts", [])},
+        "level": {normalize_restriction_value(v) for v in profile.get("levels", [])},
+        "college": {normalize_restriction_value(v) for v in profile.get("colleges", [])},
         "planned_overrides": {normalize_code(value) for value in profile.get("planned_restriction_overrides", [])},
     }
 
@@ -976,7 +1020,8 @@ def parse_restriction_blocks(text: str) -> list[dict[str, Any]]:
         header = None
         if line.startswith("Must be enrolled in one of the following"):
             header = ("must", line)
-        elif line.startswith("May not be enrolled in one of the following"):
+        elif line.startswith(("May not be enrolled in one of the following",
+                              "Cannot be enrolled in one of the following")):
             header = ("may_not", line)
         elif line.startswith("May not be enrolled as the following"):
             header = ("may_not", line)
@@ -992,15 +1037,21 @@ def parse_restriction_blocks(text: str) -> list[dict[str, Any]]:
                 category = "field"
             elif "major" in lowered:
                 category = "major"
-            elif "classification" in lowered:
+            elif "classification" in lowered or "classes" in lowered:
                 category = "classification"
+            elif "cohort" in lowered:
+                category = "cohort"
+            elif "college" in lowered:
+                category = "college"
+            elif "level" in lowered:
+                category = "level"
             else:
                 category = "unknown"
             current = {"mode": mode, "category": category, "header": header_text, "values": []}
             continue
 
         if current:
-            current["values"].append(line)
+            current["values"].append(re.sub(r" \([A-Z0-9-]+\)$", "", line))
 
     if current:
         blocks.append(current)
@@ -1018,11 +1069,14 @@ def classification_from_credits(credits: float) -> str:
 
 
 def classification_value_matches(value: str, credits: float) -> bool:
+    minimum = re.search(r"(\d+)\+\s*hours", value, re.I)
+    if minimum:
+        return credits >= int(minimum.group(1))
     range_match = re.search(r"(\d+)\s*-\s*(\d+)\s*hours", value)
     if range_match:
         low = int(range_match.group(1))
         high = int(range_match.group(2))
-        return low <= credits <= high
+        return low <= credits < high + 1
     classification = classification_from_credits(credits).lower()
     return classification in value.lower()
 
@@ -1032,6 +1086,10 @@ def evaluate_restriction_block(block: dict[str, Any], profile: dict[str, set[str
     normalized_values = {normalize_restriction_value(value) for value in values}
     mode = block.get("mode")
     category = block.get("category")
+
+    if category == "unknown" or not values:
+        return {"ok": False, "mode": mode, "category": category, "values": values,
+                "matched": [], "student_values": [], "reason": "Confirm the restriction with Purdue."}
 
     if category == "classification":
         matched = [value for value in values if classification_value_matches(value, credits_before_term)]
@@ -1043,7 +1101,8 @@ def evaluate_restriction_block(block: dict[str, Any], profile: dict[str, set[str
             "values": values,
             "matched": matched,
             "student_values": [f"{classification_from_credits(credits_before_term)} ({fmt_credits(credits_before_term)} credits before term)"],
-            "reason": None if ok else f"classification/credit standing matches restricted value: {', '.join(matched)}",
+            "reason": None if ok else (f"restricted classification: {', '.join(matched)}"
+                                       if matched else f"requires classification: {', '.join(values)}"),
         }
 
     student_values = profile.get(category, set())
@@ -1126,6 +1185,8 @@ def audit_restrictions(catalog: dict[str, Any], completed: list[CourseInstance],
                 continue
 
             blocks = parse_restriction_blocks(restrictions_text)
+            if not blocks:
+                blocks = [{"mode": "unknown", "category": "unknown", "values": []}]
             block_results = [evaluate_restriction_block(block, profile, completed_credits_before_term) for block in blocks]
             failed_blocks = [block for block in block_results if not block.get("ok")]
             override_planned = course.code in profile.get("planned_overrides", set())
@@ -1143,7 +1204,7 @@ def audit_restrictions(catalog: dict[str, Any], completed: list[CourseInstance],
                     "override_planned": override_planned,
                     "override_required": bool(failed_blocks),
                     "blocks": block_results,
-                    "warnings": warnings if warnings else ([] if blocks else ["restriction text was present but no supported restriction blocks were parsed"]),
+                    "warnings": warnings,
                     "raw_restrictions_text": restrictions_text,
                     "credits_before_term": completed_credits_before_term,
                 }
@@ -1195,7 +1256,7 @@ def build_audit(args: argparse.Namespace) -> dict[str, Any]:
     completed = load_completed(data_dir / args.completed)
     plan, planned, plan_warnings = load_plan(data_dir / args.plan)
     catalog_path = ROOT / args.catalog
-    catalog = load_json(catalog_path) if catalog_path.exists() else {"courses": {}}
+    catalog = load_catalog() if catalog_path.resolve() == ARCHIVE else read_catalog(catalog_path)
     all_courses = completed + planned
     credit_lookup = course_credit_lookup(all_courses, catalog)
 
@@ -1350,7 +1411,13 @@ def print_audit(audit: dict[str, Any]) -> None:
     for check in audit["prerequisite_checks"]:
         marker = "OK" if check.get("ok") else "BLOCKED"
         if check["status"] == "no_prerequisites":
-            detail = "no catalog prerequisites"
+            detail = "no prerequisites listed"
+        elif check["status"] == "timing_assumed":
+            marker = "REVIEW"
+            detail = "depends on archived same-term permission"
+        elif check["status"] in {"ambiguous", "unparsed"}:
+            marker = "REVIEW"
+            detail = "confirm the prerequisite rule with Purdue"
         elif check.get("ok"):
             satisfied_by = ", ".join(check.get("satisfied_by") or [])
             detail = f"satisfied by {satisfied_by}" if satisfied_by else "satisfied"

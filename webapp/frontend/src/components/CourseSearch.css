@@ -1,0 +1,18 @@
+.course-search { min-width: 0; }
+.course-search button.search-item {
+  width: 100%; border: 0; background: transparent; color: var(--text); text-align: left;
+}
+.course-search button.search-item:hover { background: var(--card2); }
+.course-search button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.course-search .course-lookup { flex-wrap: wrap; justify-content: space-between; gap: 3px; font-weight: 600; }
+.course-search .course-lookup:disabled { color: var(--muted); cursor: wait; }
+.course-search .lookup-status:not(:empty) { padding: 0 10px 8px; color: var(--muted); font-size: 12px; }
+.course-search button:is(.course-match, .freeform) {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 6px;
+}
+.course-search button.freeform { border-top: 1px dashed var(--line); }
+.course-search button:is(.course-match, .freeform) .si-title {
+  grid-column: 1 / -1; grid-row: 2; white-space: normal; overflow-wrap: anywhere;
+}
+.course-search .si-cr { color: var(--muted); }
+[data-theme="light"] .course-search .si-code { color: #765600; }

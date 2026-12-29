@@ -17,6 +17,7 @@ from typing import Any
 from xml.sax.saxutils import escape
 
 import yaml
+from catalog_data import load_catalog
 
 
 ROOT = Path(__file__).resolve().parent
@@ -323,7 +324,7 @@ def make_workbook(output: Path, data_dir: Path = ROOT) -> None:
     # in data_dir; the catalog is repo-shipped and read from ROOT.
     plan = load_yaml(data_dir / "plan.yaml")
     audit = load_json(data_dir / "audit_report.json")
-    catalog = load_json(ROOT / "course_catalog.json").get("courses", {})
+    catalog = load_catalog()["courses"]
     completed = load_json(data_dir / "completed_courses.json")
     usage = build_usage(audit)
     prereq_checks = check_map(audit, "prerequisite_checks")

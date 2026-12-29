@@ -1,11 +1,20 @@
 import type { MoveOption, PrereqCheck } from "./types";
 
 export const needsReview = (check: PrereqCheck) =>
-  check.status === "placement_assumed" || Boolean(check.warnings?.length);
+  check.status === "placement_assumed" || check.status === "timing_assumed" || Boolean(check.warnings?.length);
+
+export const reviewMove = (option: MoveOption) => needsReview(option.check) || option.review.length > 0;
+
+export function reviewReason(check: PrereqCheck) {
+  if (check.status === "timing_assumed") return "Confirm same-term permission with Purdue.";
+  if (check.status === "placement_assumed") return "Confirm placement with Purdue.";
+  return "Check the catalog rule with Purdue.";
+}
 
 export function timingIssue(check: PrereqCheck) {
   if (check.status === "missing_catalog" || check.status === "catalog_not_ok") return "Catalog data unavailable";
   if (check.status === "unparsed") return "Rule could not be read";
+  if (check.status === "ambiguous") return "Confirm how Purdue groups these alternatives";
   const missing = check.missing_best_alternative;
   if (!missing?.length) return "Prerequisite timing conflict";
   const prefix = check.expression?.includes(" OR ") ? "One option needs " : "Needs ";

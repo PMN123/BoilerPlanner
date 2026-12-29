@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from catalog_data import load_catalog
 
 from audit_plan import (
     CourseInstance,
@@ -78,34 +79,6 @@ EXTRAS: dict[str, dict[str, Any]] = {
 
 CS_CORE_REMAINING = ["CS 18200", "CS 24000", "CS 25000", "CS 25100", "CS 25200"]
 FINANCE_OVERRIDES = ["FIN 41100", "FIN 41300", "FIN 41150", "FIN 41650"]
-
-# Simplified prerequisite model for the chosen courses. These are the alternatives
-# selected by the generated plans, not a replacement for the full audit parser.
-PREREQS: dict[str, list[str]] = {
-    "CS 18200": ["CS 18000", "MA 16500"],
-    "CS 24000": ["CS 18000"],
-    "CS 25000": ["CS 18200", "CS 24000"],
-    "CS 25100": ["CS 18200", "CS 24000"],
-    "CS 25200": ["CS 25000", "CS 25100"],
-    "CS 31400": ["CS 18000", "MA 26500"],
-    "CS 35400": ["CS 25100", "CS 25200"],
-    "CS 37300": ["CS 18200", "CS 25100", "STAT 35000"],
-    "CS 38100": ["CS 25100", "MA 26100"],
-    "CS 44800": ["CS 25100"],
-    "CS 47100": ["CS 25100"],
-    "IE 33500": ["MA 26500"],
-    "MA 34100": ["MA 26100"],
-    "MA 36600": ["MA 26500"],
-    "MA 41600": ["MA 26100"],
-    "MA 42500": ["MA 26500"],
-    "MA 43200": ["MA 26500", "MA 41600"],
-    "MA 45300": ["MA 26500"],
-    "STAT 41700": ["STAT 35000", "MA 41600"],
-    "STAT 51200": ["STAT 35000"],
-    "FIN 41100": ["FIN 30400"],
-    "FIN 41150": ["FIN 30400"],
-    "FIN 41650": ["FIN 30400"],
-}
 
 COURSE_PRIORITY = [
     "CS 18200",
@@ -223,8 +196,12 @@ def courses_for(track_ids: tuple[str, ...], extra_ids: tuple[str, ...]) -> list[
     return ordered_unique(codes)
 
 
-def is_available(code: str, completed_codes: set[str]) -> bool:
-    return all(req in completed_codes for req in PREREQS.get(code, []))
+def prerequisite_path(code: str, completed_codes: set[str], catalog: dict[str, Any]) -> list[str] | None:
+    """Use the board's exact alternatives. Schedule conservatively using prior terms only."""
+    held = [CourseInstance(c, "", 0, "Completed", "Completed", {}) for c in completed_codes]
+    target = CourseInstance(code, "", 0, "Candidate", "Planned", {})
+    check = audit_prerequisites(catalog, held, [target])["checks"][0]
+    return check.get("satisfied_courses", []) if check["ok"] else None
 
 
 def schedule_named_courses(
@@ -240,16 +217,12 @@ def schedule_named_courses(
     for term in TERMS:
         term_courses = []
         load = 0.0
-        made_progress = True
-        while made_progress:
-            made_progress = False
-            for code in list(unscheduled):
-                course_credits = credits_for(code, catalog)
-                if is_available(code, completed) and load + course_credits <= cap:
-                    term_courses.append(course_row(code, term, catalog))
-                    load += course_credits
-                    unscheduled.remove(code)
-                    made_progress = True
+        for code in list(unscheduled):
+            course_credits = credits_for(code, catalog)
+            if load + course_credits <= cap and prerequisite_path(code, completed, catalog) is not None:
+                term_courses.append(course_row(code, term, catalog))
+                load += course_credits
+                unscheduled.remove(code)
         if term_courses:
             semesters.append({"term": term, "credits": load, "courses": term_courses})
             completed.update(course["code"] for course in term_courses)
@@ -257,7 +230,7 @@ def schedule_named_courses(
             break
 
     if unscheduled:
-        raise RuntimeError(f"Could not schedule courses under cap {cap}: {', '.join(unscheduled)}")
+        raise RuntimeError(f"Check prerequisites, catalog coverage and the {cap}-credit cap for: {', '.join(unscheduled)}")
     return semesters
 
 
@@ -340,7 +313,9 @@ def balanced_stats(semesters: list[dict[str, Any]]) -> dict[str, float]:
     }
 
 
-def dependency_maps(rows: list[dict[str, Any]], completed_codes: set[str]) -> tuple[dict[int, set[int]], dict[int, set[int]]]:
+def dependency_maps(
+    rows: list[dict[str, Any]], completed_codes: set[str], assignment: dict[int, int], catalog: dict[str, Any]
+) -> tuple[dict[int, set[int]], dict[int, set[int]]]:
     planned_by_code = {normalize_code(row["code"]): index for index, row in enumerate(rows)}
     prereqs: dict[int, set[int]] = {index: set() for index in range(len(rows))}
     dependents: dict[int, set[int]] = {index: set() for index in range(len(rows))}
@@ -349,8 +324,11 @@ def dependency_maps(rows: list[dict[str, Any]], completed_codes: set[str]) -> tu
         code = normalize_code(row["code"])
         if code.startswith("PLACEHOLDER"):
             continue
-        for req in PREREQS.get(code, []):
-            req = normalize_code(req)
+        prior = completed_codes | {c for c, i in planned_by_code.items() if assignment[i] < assignment[index]}
+        path = prerequisite_path(code, prior, catalog)
+        if path is None:
+            raise RuntimeError(f"Cannot balance an unverified prerequisite path for {code}")
+        for req in path:
             if req in completed_codes:
                 continue
             req_index = planned_by_code.get(req)
@@ -382,6 +360,7 @@ def balance_semesters(
     semesters: list[dict[str, Any]],
     completed_codes: set[str],
     cap: int,
+    catalog: dict[str, Any],
 ) -> list[dict[str, Any]]:
     """Delay or pull forward flexible courses to even loads within the same target term."""
     if not semesters:
@@ -397,7 +376,7 @@ def balance_semesters(
             assignment[len(rows)] = semester_index
             rows.append(deepcopy(row))
 
-    prereqs, dependents = dependency_maps(rows, completed_codes)
+    prereqs, dependents = dependency_maps(rows, completed_codes, assignment, catalog)
     loads = [0.0 for _ in terms]
     for index, row in enumerate(rows):
         loads[assignment[index]] += float(row.get("credits", 0))
@@ -614,7 +593,7 @@ def build_variant(
         "semesters": semesters,
     }
     variant["validation"] = validate_variant(variant, completed, catalog, requirements)
-    balanced_semesters = balance_semesters(semesters, completed_codes, cap)
+    balanced_semesters = balance_semesters(semesters, completed_codes, cap, catalog)
     variant["balanced_semesters"] = balanced_semesters
     variant["balanced"] = balanced_stats(balanced_semesters)
     balanced_variant = dict(variant)
@@ -764,7 +743,7 @@ def main() -> int:
     # requirements/ are repo-shipped and always read from ROOT.
     data_dir = Path(args.data_dir).resolve() if args.data_dir else ROOT
     completed = load_completed(data_dir / "completed_courses.json")
-    catalog = load_json(ROOT / "course_catalog.json")
+    catalog = load_catalog()
     requirements = {
         "cs": load_json(ROOT / "requirements" / "cs.json"),
         "math": load_json(ROOT / "requirements" / "math.json"),

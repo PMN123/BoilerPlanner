@@ -1,4 +1,4 @@
-import { timingIssue } from "../moveRules";
+import { needsReview, reviewReason, timingIssue } from "../moveRules";
 import { useStore } from "../store";
 
 const RING = 2 * Math.PI * 52;
@@ -21,14 +21,15 @@ export function SummaryRail() {
   const c = audit.credits;
   const pct = Math.min(c.total / (c.degree_target || 120), 1);
   const failed = audit.prerequisites.checks.filter((x) => !x.ok);
+  const review = audit.prerequisites.checks.filter((x) => x.ok && needsReview(x));
   const unfilled = useStore.getState().semesters.flatMap((s) => s.courses).filter((x) => x.slot).length;
 
   return (
     <aside className="rail">
       <div className="card summary-card">
-        <div className={`feasibility ${audit.feasible ? "ok" : "warn"}`}>
+        <div className={`feasibility ${audit.feasible && !review.length ? "ok" : "warn"}`}>
           <span className="status-dot" />
-          <span>{audit.feasible ? "On track to graduate" : "Gaps remain — see below"}</span>
+          <span>{!audit.feasible ? "Gaps remain — see below" : review.length ? "Review prerequisite assumptions" : "On track to graduate"}</span>
         </div>
         <div className="ring-wrap">
           <svg viewBox="0 0 120 120" className="credit-ring">
@@ -61,7 +62,12 @@ export function SummaryRail() {
 
       <div className="card">
         <div className="card-head"><h2>Issues</h2><span className="hint">{failed.length || "0"} prereq</span></div>
-        {failed.length === 0 && unfilled === 0 && <div className="issue ok-issue">✓ No prerequisite or ordering problems.</div>}
+        {!failed.length && !review.length && !unfilled && <div className="issue ok-issue">✓ No prerequisite or ordering problems.</div>}
+        {review.map((check, i) => (
+          <div key={i} className="issue warn-issue">
+            <div><strong>{check.code} · {check.term}</strong><br />{reviewReason(check)}</div>
+          </div>
+        ))}
         {failed.map((f, i) => (
           <div key={i} className="issue bad">
             <span className="i-dot">!</span>
