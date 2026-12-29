@@ -150,17 +150,22 @@ async function run(browser) {
   await page.getByText("1 prereq", { exact: true }).waitFor();
   console.log("PASS · failed preview cannot mutate, retry succeeds");
 
-  // Pause a real Strict response, edit the board, then release the response.
-  let release;
-  const paused = new Promise((done) => { release = done; });
-  let notify;
-  const intercepted = new Promise((done) => { notify = done; });
-  await page.route("**/api/plan/preview-move", async (route) => {
-    const response = await route.fetch();
-    notify();
-    await paused;
-    await route.fulfill({ response });
-  }, { times: 1 });
+  // Hold an actual API result while another action edits the board.
+  async function holdNext(pattern) {
+    let release;
+    const paused = new Promise((done) => { release = done; });
+    let notify;
+    const intercepted = new Promise((done) => { notify = done; });
+    await page.route(pattern, async (route) => {
+      const response = await route.fetch();
+      notify();
+      await paused;
+      await route.fulfill({ response });
+    }, { times: 1 });
+    return { intercepted, release };
+  }
+
+  const { intercepted, release } = await holdNext("**/api/plan/preview-move");
   await drag("Fall 2026", "CS 25100", "Spring 2027");
   await intercepted;
   const delivered = page.waitForResponse("**/api/plan/preview-move");
@@ -170,6 +175,24 @@ async function run(browser) {
   await page.getByText("1 prereq", { exact: true }).waitFor();
   assert.equal(JSON.parse(await stored()).semesters.length, 4);
   await card("Fall 2026", "CS 25100").waitFor();
+  const pending = await holdNext("**/api/audit");
+  await compare("Fall 2026", "CS 25100");
+  await choose("Spring 2027");
+  await submit.click();
+  await pending.intercepted;
+  await page.getByRole("button", { name: "+ Add term" }).click();
+  pending.release();
+  await page.getByText("1 prereq", { exact: true }).waitFor();
+  await card("Spring 2027", "CS 25100").waitFor();
+
+  await page.route("**/api/audit", (r) => r.abort(), { times: 1 });
+  await compare("Spring 2027", "CS 25100");
+  await choose("Fall 2026");
+  await submit.click();
+  await page.getByRole("button", { name: "Retry audit" }).click();
+  await page.getByText("1 prereq", { exact: true }).waitFor();
+  await card("Fall 2026", "CS 25100").waitFor();
+  console.log("PASS · post-move audit survives adding a term and can recover after request failure");
   assert.deepEqual(errors, []);
   console.log("PASS · stale response after board edit ignored, no page errors");
 }
