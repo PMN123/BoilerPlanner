@@ -72,6 +72,21 @@ async function run(browser) {
   await chips.click();
   assert.equal(await chips.count(), 0);
   console.log("PASS · course picker, shorthand, opt-in lookup, fallback, real credit field and explicit selection");
+
+  // The saved chip can have the same ID as the first one added after a reload.
+  await setStorage(JSON.stringify({
+    step: "wizard", semesters: [], completed: [{ code: "CS 18000", credits: 4, uid: "c0" }],
+  }));
+  await page.reload();
+  await chips.filter({ hasText: "CS 18000" }).waitFor();
+  await input.fill("cs 251");
+  await picker.locator(".search-item").filter({ hasText: "CS 25100" }).first().click();
+  await chips.filter({ hasText: "CS 25100" }).click();
+  assert.deepEqual(JSON.parse(await stored()).completed.map((c) => c.code), ["CS 18000"]);
+  await page.reload();
+  await chips.filter({ hasText: "CS 18000" }).click();
+  assert.equal(await chips.count(), 0);
+  console.log("PASS · removing a new course preserves credits saved before reload");
   if (live) {
     // The server may already have a cached result from a previous live run.
     const code = "MA 26200";
@@ -230,6 +245,49 @@ async function run(browser) {
       { term: "Fall 2027", courses: [course("CS 24000"), course("CS 99999")] },
     ],
   };
+  await setStorage(JSON.stringify({ ...plan, minors: ["retired-minor"] }));
+  await page.goto(root);
+  await page.getByText(/retired-minor.*missing from this catalog/).waitFor();
+  await page.getByRole("button", { name: "Edit degrees" }).click();
+  await page.locator(".prog-chip").filter({ hasText: "retired-minor" }).click();
+  assert.deepEqual(JSON.parse(await stored()).minors, []);
+  console.log("PASS · an unavailable saved minor is visible and removable");
+
+  const retired = { ...plan, majors: ["retired-major"] };
+  const missingMajor = page.getByText(/retired-major.*missing from this catalog/);
+  await setStorage(JSON.stringify(retired));
+  await page.reload();
+  await missingMajor.waitFor();
+  await page.getByRole("button", { name: "Edit degrees" }).click();
+  const priorBoard = JSON.parse(await stored()).semesters;
+  await page.getByRole("button", { name: /Generate my/ }).click();
+  await page.getByText(/saved courses are unchanged/).waitFor();
+  assert.deepEqual(JSON.parse(await stored()).semesters, priorBoard);
+  await page.reload();
+  await missingMajor.waitFor();
+  await card("Spring 2027", "CS 25100").waitFor();
+
+  await setStorage(JSON.stringify({ ...retired, semesters: [] }));
+  await page.reload();
+  await missingMajor.waitFor();
+  await page.getByRole("button", { name: "Edit degrees" }).click();
+  await page.getByRole("button", { name: /Generate my/ }).click();
+  await page.getByText(/Choose a different major or minor/).waitFor();
+  assert.equal(JSON.parse(await stored()).step, "wizard");
+  console.log("PASS · retired-only selection preserves the saved board and an empty board still audits");
+
+  // Use the bundled index so a future review of a particular draft won't break this test.
+  const { programs } = await (await page.request.get(root + "/api/programs?type=major")).json();
+  const draft = programs.find((p) => p.has_requirements && !p.verified);
+  const indexOnly = programs.find((p) => !p.has_requirements);
+  await setStorage(JSON.stringify({ ...plan, majors: [...plan.majors, draft.id, indexOnly.id] }));
+  await page.reload();
+  const coverage = page.locator(".coverage-row");
+  await coverage.filter({ hasText: "Computer Science" }).getByText("verified").waitFor();
+  await coverage.filter({ hasText: draft.name }).getByText("draft").waitFor();
+  await page.getByText(indexOnly.name + " has no requirement data.").waitFor();
+  console.log("PASS · restored board distinguishes verified, draft and unavailable requirement data");
+
   await setStorage(JSON.stringify({ ...plan, strict: true, theme: "light" }));
   await page.goto(root);
   await page.getByText("1 prereq", { exact: true }).waitFor();

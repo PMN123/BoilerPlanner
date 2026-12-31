@@ -363,6 +363,7 @@ def evaluate_program(
         "degree": program.get("degree"),
         "type": program.get("type", "major"),
         "college": program.get("college"),
+        "verified": program.get("verified", False),
         "catalog_year": program.get("catalog_year"),
         "total_credits": program.get("total_credits"),
         "source_url": program.get("source_url"),

@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Zero-dependency web server for the BoilerPlanner.
+"""Serve the BoilerPlanner JSON API and the locally built React board.
 
-Built entirely on the Python standard library (``http.server``) so the whole app
-runs with ``python webapp/server.py`` — no Flask, no npm, no build step. It serves
-the static single-page UI and a small JSON API backed by the generic requirements
-engine, the scraped course catalog, and the program-requirement store.
+Offline audits use the Python standard library. Without a frontend build the
+server falls back to the older static UI. Live catalog lookups need the
+dependencies in requirements.txt.
 
 Endpoints
 ---------
@@ -14,7 +13,9 @@ GET  /api/programs/{id}             full requirement tree for one program
 GET  /api/courses/search?q=...      search the course catalog
 GET  /api/courses/{code}            one course detail (on-demand scrape fallback)
 POST /api/courses/ensure            {"code": "..."} fetch a course if missing
+POST /api/courses/ensure-batch      look up missing course codes
 POST /api/audit                     audit a posted plan against selected programs
+POST /api/plan/scaffold             generate a draft board for selected programs
 POST /api/plan/preview-move         compare one course across existing terms
 """
 
@@ -128,10 +129,13 @@ def run_audit(plan: dict) -> dict:
     credits = build_credit_lookup(plan)
 
     program_results = []
+    unknown_programs = []
     used_by: dict[str, list[str]] = {}
     for pid in plan.get("programs", []):
         program = PROGRAMS.get(pid)
         if not program:
+            # A saved selection can disappear from a newer program index.
+            unknown_programs.append(pid)
             continue
         result = engine.evaluate_program(program, available, credits)
         program_results.append(result)
@@ -167,11 +171,14 @@ def run_audit(plan: dict) -> dict:
             "target_met": (completed_credits + planned_credits) >= degree_target,
         },
         "programs": program_results,
+        "unknown_programs": unknown_programs,
         "loads": semester_loads(plan),
         "overlaps": overlaps,
         "edges": edges,
         "prerequisites": prereq,
-        "feasible": all(p["satisfied"] for p in program_results)
+        "feasible": bool(program_results)
+        and not unknown_programs
+        and all(p["satisfied"] for p in program_results)
         and prereq["ok"]
         and (completed_credits + planned_credits) >= degree_target,
     }

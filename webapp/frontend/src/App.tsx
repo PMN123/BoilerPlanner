@@ -22,7 +22,7 @@ export function App() {
           <div className="brand-mark">P</div>
           <div className="brand-text">
             <h1>BoilerPlanner</h1>
-            <p className="tagline">Auto-scaffolded, drag-and-drop plan for <span className="accent">any</span> Purdue major + minor</p>
+            <p className="tagline">Plan Purdue courses and check <span className="accent">prerequisites</span> across terms</p>
           </div>
         </div>
         <div className="topbar-actions">

@@ -94,6 +94,7 @@ export interface MovePreview {
 export interface ProgramResult {
   id: string;
   name: string;
+  verified: boolean;
   degree?: string;
   type?: string;
   total_credits?: number;
@@ -107,6 +108,7 @@ export interface ProgramResult {
 export interface Audit {
   credits: { completed: number; planned: number; total: number; degree_target: number; target_met: boolean };
   programs: ProgramResult[];
+  unknown_programs: string[];
   loads: { term: string; credits: number; count: number; flag?: string | null }[];
   overlaps: Record<string, string[]>;
   edges: Edge[];

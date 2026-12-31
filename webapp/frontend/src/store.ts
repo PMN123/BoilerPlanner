@@ -5,8 +5,9 @@ import type { Audit, Constraints, Course, Semester } from "./types";
 
 let _uid = 0;
 const uid = () => `c${_uid++}`;
+const withUid = (course: Course) => ({ ...course, uid: uid() });
 const withUids = (sems: Semester[]): Semester[] =>
-  sems.map((s) => ({ term: s.term, courses: s.courses.map((c) => ({ ...c, uid: uid() })) }));
+  sems.map((s) => ({ term: s.term, courses: s.courses.map(withUid) }));
 
 const STORAGE_KEY = "boilerplanner.v2";
 
@@ -114,15 +115,18 @@ export const useStore = create<State>((set, get) => ({
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const saved = JSON.parse(raw);
-        set({ ...saved });
-        if (saved.semesters?.length) {
-          set({ semesters: withUids(saved.semesters) });
-        }
+        // IDs are local to this page load. A restored c0 and a newly added
+        // c0 would both be deleted when either prior-credit chip is removed.
+        set({
+          ...saved,
+          completed: (saved.completed ?? []).map(withUid),
+          semesters: withUids(saved.semesters ?? []),
+        });
       }
     } catch { /* ignore */ }
     document.documentElement.setAttribute("data-theme", get().theme);
     set({ ready: true });
-    if (get().step === "board" && get().semesters.length) get().runAudit();
+    if (get().step === "board") get().runAudit();
   },
 
   toggleProgram: (kind, id) => {
@@ -152,7 +156,19 @@ export const useStore = create<State>((set, get) => ({
         set({ busy: false, toast: "Your selections changed. Generate again to use the new settings." });
         return;
       }
-      set({ semesters: withUids(res.semesters), step: "board", busy: false, toast: res.notes?.[0] || "Plan generated" });
+      if (res.source === "none") {
+        // A retired program can leave the scheduler with nothing to build.
+        // Keep the existing courses accessible instead of saving an empty plan.
+        if (state.semesters.length) {
+          set({ step: "board", busy: false, audit: null, toast: "Programs unavailable. Your saved courses are unchanged." });
+          persist(get());
+          get().runAudit();
+        } else {
+          set({ busy: false, toast: "Selected programs are unavailable. Choose a different major or minor." });
+        }
+        return;
+      }
+      set({ semesters: withUids(res.semesters), step: "board", busy: false, audit: null, toast: res.notes?.[0] || "Plan generated" });
       persist(get());
       get().runAudit();
       // Warm the catalog so prereq/coreq data exists, then auto-arrange anything the

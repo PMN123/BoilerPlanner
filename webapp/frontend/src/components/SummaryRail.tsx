@@ -29,7 +29,7 @@ export function SummaryRail() {
       <div className="card summary-card">
         <div className={`feasibility ${audit.feasible && !review.length ? "ok" : "warn"}`}>
           <span className="status-dot" />
-          <span>{!audit.feasible ? "Gaps remain — see below" : review.length ? "Review prerequisite assumptions" : "On track to graduate"}</span>
+          <span>{!audit.feasible ? "Gaps remain" : review.length ? "Review prerequisite assumptions" : "Plan meets modeled requirements"}</span>
         </div>
         <div className="ring-wrap">
           <svg viewBox="0 0 120 120" className="credit-ring">
@@ -48,11 +48,24 @@ export function SummaryRail() {
 
       <div className="card">
         <div className="card-head"><h2>Degree coverage</h2></div>
-        {audit.programs.length === 0 && <p className="empty-note">No requirement data for the selected programs.</p>}
-        {audit.programs.map((p) => (
+        {!audit.programs.length && !audit.unknown_programs.length &&
+          <p className="empty-note">Select a program to check degree requirements.</p>}
+        {audit.unknown_programs.map((id) => (
+          <div key={id} className="issue warn-issue">
+            Saved program “{id}” is missing from this catalog. Check the selection under Edit degrees.
+          </div>
+        ))}
+        {audit.programs.map((p) => !p.requirements.length ? (
+          <p key={p.id} className="empty-note">{p.name} has no requirement data.</p>
+        ) : (
           <div key={p.id} className="coverage-row">
             <div className="cov-top">
-              <span className="cov-name">{p.name} {p.degree && <span className="deg">{p.degree}</span>}</span>
+              <span className="cov-name">
+                {p.name} {p.degree && <span className="deg">{p.degree}</span>}{" "}
+                <span className={p.verified ? "badge ok" : "badge draft"}>
+                  {p.verified ? "verified" : "draft"}
+                </span>
+              </span>
               <span className="cov-pct">{p.progress.percent}%</span>
             </div>
             <div className="cov-bar"><span style={{ width: `${p.progress.percent}%` }} /></div>
